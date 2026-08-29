@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} · La Central</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="/" class="logo">LA CENTRAL<span>.</span></a>
+      <nav class="menu">
+        <a href="/">Inicio</a>
+        <a href="/#deportes">Deportes</a>
+        <a href="/#politica">Política</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ticker" aria-label="Últimos titulares">
+    <div class="ticker__track">
+      {% for noticia in collections.noticias %}
+        <a class="ticker__item" href="{{ noticia.url }}">{{ noticia.data.title }}</a>
+      {% endfor %}
+      {% for noticia in collections.noticias %}
+        <a class="ticker__item" href="{{ noticia.url }}" aria-hidden="true">{{ noticia.data.title }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <p>La Central — actualizado automáticamente con cada publicación.</p>
+  </footer>
+
+</body>
+</html>
