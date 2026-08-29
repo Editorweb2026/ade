@@ -1,0 +1,365 @@
+:root {
+  --ink: #14181C;
+  --paper: #EDEEE9;
+  --card: #FFFFFF;
+  --muted: #6B7178;
+  --linea: #D8D6CE;
+
+  --wire-blue: #1F4FD8;
+  --deportes: #1F8F5C;
+  --politica: #B23A2E;
+
+  --font-display: "Big Shoulders Display", sans-serif;
+  --font-body: "Source Serif 4", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--ink);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.site-header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+nav a:hover { color: #ff2d2d; }
+
+.dropdown { position: relative; }
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  background: #111;
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 40;
+  padding: 4px 0;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.dropdown-content a:hover { background: #222; color: #fff; }
+
+.dropdown:hover .dropdown-content { display: block; }
+
+.menu-btn {
+  display: none;
+  font-size: 30px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 260px;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.97);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 90px;
+  transition: 0.4s;
+  z-index: 50;
+}
+
+.mobile-menu a {
+  width: 100%;
+  color: #fff;
+  text-decoration: none;
+  padding: 18px 26px;
+  font-size: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-submenu {
+  display: none;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mobile-submenu.active { display: block; }
+
+.mobile-submenu a {
+  padding: 14px 20px 14px 46px !important;
+  font-size: 15px !important;
+}
+
+.mobile-menu.active { right: 0; }
+
+@media (max-width: 900px) {
+  nav { display: none; }
+  .menu-btn { display: block; }
+}
+
+/* ---------- Ticker (firma visual del sitio) ---------- */
+
+.ticker {
+  background: var(--wire-blue);
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ink);
+}
+
+.ticker__track {
+  display: inline-flex;
+  animation: desplazar 40s linear infinite;
+}
+
+.ticker__item {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 8px 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+
+@keyframes desplazar {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track { animation: none; overflow-x: auto; }
+}
+
+/* ---------- Eyebrow / etiquetas de categoría ---------- */
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  margin-bottom: 10px;
+  color: #fff;
+  background: var(--muted);
+}
+
+.eyebrow--deportes { background: var(--deportes); }
+.eyebrow--politica { background: var(--politica); }
+
+/* ---------- Carrusel de destacadas ---------- */
+
+.carousel {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+
+.carousel__track {
+  display: flex;
+  transition: transform 0.5s ease;
+  border: 1px solid var(--linea);
+}
+
+.carousel__slide {
+  min-width: 100%;
+  height: 420px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--linea);
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+.carousel__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 65%);
+}
+
+.carousel__texto {
+  position: relative;
+  z-index: 1;
+  padding: 28px;
+  color: #fff;
+  max-width: 640px;
+}
+
+.carousel__titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 4vw, 38px);
+  line-height: 1.05;
+  margin: 0 0 10px;
+}
+
+.carousel__resumen {
+  font-size: 15px;
+  opacity: 0.92;
+  margin: 0;
+}
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.carousel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: var(--linea);
+  cursor: pointer;
+  padding: 0;
+}
+
+.carousel__dot.active { background: var(--wire-blue); }
+
+@media (max-width: 720px) {
+  .carousel__slide { height: 300px; }
+}
+
+/* ---------- Secciones y grilla de tarjetas ---------- */
+
+.seccion {
+  max-width: 1100px;
+  margin: 48px auto 0;
+  padding: 0 24px;
+}
+
+.seccion__titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding-bottom: 10px;
+  margin: 0 0 20px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.seccion--deportes .seccion__titulo { border-color: var(--deportes); }
+.seccion--politica .seccion__titulo { border-color: var(--politica); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--linea);
+}
+
+.card__img {
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--linea);
+}
+
+.card__body { padding: 16px; }
+
+.card__titulo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+
+.card__resumen {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.card__meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  max-width: 1100px;
+  margin: 56px auto 0;
+  padding: 20px 24px 40px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-top: 1px solid var(--linea);
+}
+
+/* Foco visible para accesibilidad */
+a:focus-visible {
+  outline: 3px solid var(--wire-blue);
+  outline-offset: 2px;
+}
