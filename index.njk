@@ -1,0 +1,89 @@
+---
+layout: base.njk
+title: Inicio
+---
+
+{% set destacadas = collections.destacada %}
+
+{% if destacadas.length > 0 %}
+<section class="carousel" id="carousel">
+  <div class="carousel__track">
+    {% for noticia in destacadas %}
+    <a href="{{ noticia.url }}" class="carousel__slide" style="background-image:url('{{ noticia.data.imagen }}')">
+      <div class="carousel__texto">
+        <span class="eyebrow eyebrow--{{ noticia.data.categoria }}">{{ noticia.data.categoria }}</span>
+        <h1 class="carousel__titulo">{{ noticia.data.title }}</h1>
+        <p class="carousel__resumen">{{ noticia.data.resumen }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% if destacadas.length > 1 %}
+  <div class="carousel__dots">
+    {% for noticia in destacadas %}
+      <button class="carousel__dot" data-index="{{ loop.index0 }}" aria-label="Ir a la imagen {{ loop.index }}"></button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<script>
+(function () {
+  var track = document.querySelector("#carousel .carousel__track");
+  var dots = document.querySelectorAll("#carousel .carousel__dot");
+  if (!track) return;
+
+  var total = track.children.length;
+  var index = 0;
+
+  function irA(i) {
+    index = (i + total) % total;
+    track.style.transform = "translateX(-" + (index * 100) + "%)";
+    dots.forEach(function (d, di) {
+      d.classList.toggle("active", di === index);
+    });
+  }
+
+  dots.forEach(function (dot) {
+    dot.addEventListener("click", function () {
+      irA(parseInt(dot.dataset.index, 10));
+    });
+  });
+
+  irA(0);
+  setInterval(function () { irA(index + 1); }, 5000);
+})();
+</script>
+{% endif %}
+
+<section class="seccion" id="ultimas">
+  <h2 class="seccion__titulo">Últimas noticias</h2>
+  <div class="grid">
+    {% for noticia in collections.noticias.slice(0, 6) %}
+      {% include "card.njk" %}
+    {% endfor %}
+  </div>
+</section>
+
+{% if collections.porCategoria.deportes %}
+<section class="seccion seccion--deportes" id="deportes">
+  <h2 class="seccion__titulo">Deportes</h2>
+  <div class="grid">
+    {% for noticia in collections.porCategoria.deportes %}
+      {% include "card.njk" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if collections.porCategoria.politica %}
+<section class="seccion seccion--politica" id="politica">
+  <h2 class="seccion__titulo">Política</h2>
+  <div class="grid">
+    {% for noticia in collections.porCategoria.politica %}
+      {% include "card.njk" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
