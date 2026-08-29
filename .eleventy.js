@@ -19,14 +19,6 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => b.date - a.date);
   });
 
-  // Las marcadas como "destacada: true" en el front matter (para la portada)
-  eleventyConfig.addCollection("destacada", function (collectionApi) {
-    return collectionApi
-      .getFilteredByGlob("noticias/*.md")
-      .filter((item) => item.data.destacada)
-      .sort((a, b) => b.date - a.date);
-  });
-
   // Agrupadas por categoría: collections.porCategoria.deportes, .politica, etc.
   eleventyConfig.addCollection("porCategoria", function (collectionApi) {
     const items = collectionApi.getFilteredByGlob("noticias/*.md");
