@@ -3,26 +3,18 @@ layout: base.njk
 title: Inicio
 ---
 
-{% set destacadas = collections.destacada %}
-
-{% if destacadas.length > 0 %}
+{% if carrusel.length > 0 %}
 <section class="carousel" id="carousel">
   <div class="carousel__track">
-    {% for noticia in destacadas %}
-    <a href="{{ noticia.url }}" class="carousel__slide" style="background-image:url('{{ noticia.data.imagen }}')">
-      <div class="carousel__texto">
-        <span class="eyebrow eyebrow--{{ noticia.data.categoria }}">{{ noticia.data.categoria }}</span>
-        <h1 class="carousel__titulo">{{ noticia.data.title }}</h1>
-        <p class="carousel__resumen">{{ noticia.data.resumen }}</p>
-      </div>
-    </a>
+    {% for foto in carrusel %}
+    <div class="carousel__slide" style="background-image:url('{{ foto.imagen }}')" role="img" aria-label="{{ foto.alt }}"></div>
     {% endfor %}
   </div>
 
-  {% if destacadas.length > 1 %}
+  {% if carrusel.length > 1 %}
   <div class="carousel__dots">
-    {% for noticia in destacadas %}
-      <button class="carousel__dot" data-index="{{ loop.index0 }}" aria-label="Ir a la imagen {{ loop.index }}"></button>
+    {% for foto in carrusel %}
+      <button class="carousel__dot" data-index="{{ loop.index0 }}" aria-label="Ir a la foto {{ loop.index }}"></button>
     {% endfor %}
   </div>
   {% endif %}
