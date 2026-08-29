@@ -2,6 +2,7 @@ module.exports = function (eleventyConfig) {
   // Copia tal cual las carpetas de estilos e imágenes al sitio final
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("img");
+  eleventyConfig.addPassthroughCopy("admin");
 
   // Formatea una fecha ISO a "29 de agosto de 2026"
   eleventyConfig.addFilter("fecha", (date) => {
