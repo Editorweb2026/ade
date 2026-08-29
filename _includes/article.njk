@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+<article class="articulo">
+  <div class="articulo__header" style="background-image:url('{{ imagen }}')"></div>
+  <div class="articulo__body">
+    <span class="eyebrow eyebrow--{{ categoria }}">{{ categoria }}</span>
+    <h1 class="articulo__titulo">{{ title }}</h1>
+    <time class="card__meta">{{ date | fecha }}</time>
+    <div class="articulo__contenido">
+      {{ content | safe }}
+    </div>
+  </div>
+</article>
