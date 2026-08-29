@@ -197,7 +197,7 @@ nav a:hover { color: #ff2d2d; }
 .eyebrow--deportes { background: var(--deportes); }
 .eyebrow--politica { background: var(--politica); }
 
-/* ---------- Carrusel de destacadas ---------- */
+/* ---------- Carrusel de fotos ---------- */
 
 .carousel {
   max-width: 1100px;
@@ -217,38 +217,6 @@ nav a:hover { color: #ff2d2d; }
   background-size: cover;
   background-position: center;
   background-color: var(--linea);
-  display: flex;
-  align-items: flex-end;
-  position: relative;
-}
-
-.carousel__slide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 65%);
-}
-
-.carousel__texto {
-  position: relative;
-  z-index: 1;
-  padding: 28px;
-  color: #fff;
-  max-width: 640px;
-}
-
-.carousel__titulo {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(24px, 4vw, 38px);
-  line-height: 1.05;
-  margin: 0 0 10px;
-}
-
-.carousel__resumen {
-  font-size: 15px;
-  opacity: 0.92;
-  margin: 0;
 }
 
 .carousel__dots {
@@ -271,7 +239,7 @@ nav a:hover { color: #ff2d2d; }
 .carousel__dot.active { background: var(--wire-blue); }
 
 @media (max-width: 720px) {
-  .carousel__slide { height: 300px; }
+  .carousel__slide { height: 260px; }
 }
 
 /* ---------- Secciones y grilla de tarjetas ---------- */
@@ -344,6 +312,44 @@ nav a:hover { color: #ff2d2d; }
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+/* ---------- Página de una noticia ---------- */
+
+.articulo__header {
+  height: 320px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--linea);
+}
+
+.articulo__body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+.articulo__titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.05;
+  margin: 10px 0 12px;
+}
+
+.articulo__contenido {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.articulo__contenido p { margin: 0 0 18px; }
+
+.articulo__contenido h2,
+.articulo__contenido h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin: 32px 0 14px;
 }
 
 /* ---------- Footer ---------- */
