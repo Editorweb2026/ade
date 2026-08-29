@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5786465331307105"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto - RTV</title>
+
+<link rel="icon" href="/img/rtvlog.png">
+
+<style>
+
+/* =======================
+   MENU (MISMO QUE EN VIVO)
+======================= */
+.logo{
+    position:absolute;
+    top:25px;
+    left:40px;
+    color:white;
+    font-size:42px;
+    font-weight:bold;
+    letter-spacing:2px;
+    z-index:1000;
+    text-decoration:none;
+}
+
+nav{
+    position:absolute;
+    top:35px;
+    right:60px;
+    display:flex;
+    gap:45px;
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff2d2d;
+}
+
+.dropdown{
+    position:relative;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:200px;
+    background:#111;
+    border-radius:8px;
+    overflow:hidden;
+    z-index:9999;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:12px 18px;
+    color:white;
+    text-decoration:none;
+}
+
+.dropdown-content a:hover{
+    background:#222;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+
+.menu-btn{
+    display:none;
+    position:absolute;
+    top:25px;
+    right:25px;
+    font-size:35px;
+    color:white;
+    cursor:pointer;
+    z-index:2000;
+}
+
+.mobile-menu{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:260px;
+    height:100vh;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    padding-top:100px;
+    transition:0.4s;
+    z-index:1500;
+}
+
+.mobile-menu a{
+    width:100%;
+    text-align:left !important;
+    color:white;
+    text-decoration:none;
+    padding:20px 30px;
+    font-size:22px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.mobile-submenu{
+    display:none;
+    width:100%;
+    background:rgba(255,255,255,0.05);
+}
+
+.mobile-submenu.active{
+    display:block;
+}
+
+.mobile-submenu a{
+    display:block;
+    width:100%;
+    padding:18px 20px 18px 60px !important;
+    font-size:20px !important;
+    line-height:1.5;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.mobile-menu.active{
+    right:0;
+}
+
+@media(max-width:900px){
+
+    nav{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .logo{
+        font-size:34px;
+        left:25px;
+        top:20px;
+    }
+}
+
+/* =======================
+   ESTILO CONTACTO
+======================= */
+body {
+  margin: 0;
+  padding-top: 100px;
+  background: #131313;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  background: red;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#estado{
+    color:#4CAF50;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<a href="https://www.canalrtv.com/" class="logo">RTV</a>
+
+<nav>
+<a href="https://www.canalrtv.com/">Inicio</a>
+<a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+<div class="dropdown">
+<a href="https://www.canalrtv.com/mundial-2026">Mundial 2026 ▾</a>
+<div class="dropdown-content">
+<a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+<a href="https://www.canalrtv.com/estadios">Estadios</a>
+</div>
+</div>
+
+<a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+<a href="https://www.canalrtv.com/contacto/">Contacto</a>
+     <a href="https://www.canalrtv.com/programacion">Programacion</a>
+  <a href="https://www.canalrtv.com/rtvplay">
+        Rtvplay
+    </a>
+     <a href="https://www.canalrtv.com/política-dmca">
+        DMCA
+    </a>
+</nav>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<div class="mobile-menu" id="mobileMenu">
+<a href="https://www.canalrtv.com/">Inicio</a>
+<a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+<a href="#" onclick="toggleSubmenu(event)">Mundial 2026 ▾</a>
+
+<div class="mobile-submenu" id="mobileSubmenu">
+<a href="https://www.canalrtv.com/mundial-2026">Mundial 2026</a>
+<a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+<a href="https://www.canalrtv.com/estadios">Estadios</a>
+</div>
+
+<a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+<a href="https://www.canalrtv.com/contacto/">Contacto</a>
+     <a href="https://www.canalrtv.com/programacion">Programacion</a>
+  <a href="https://www.canalrtv.com/rtvplay">
+        Rtvplay
+    </a>
+     <a href="https://www.canalrtv.com/política-dmca">
+        DMCA
+    </a>
+</div>
+
+<!-- CONTENIDO -->
+<div class="container">
+  <h1>Contacto</h1>
+
+  <form id="contactForm">
+
+    <input
+      type="text"
+      name="nombre"
+      placeholder="Tu nombre"
+      required
+    >
+
+    <input
+      type="email"
+      name="email"
+      placeholder="Tu email"
+      required
+    >
+
+    <textarea
+      name="mensaje"
+      rows="5"
+      placeholder="Tu mensaje"
+      required
+    ></textarea>
+
+    <button type="submit">
+      Enviar
+    </button>
+
+  </form>
+
+  <p id="estado" style="margin-top:20px;"></p>
+
+</div>
+
+<script>
+// MENU
+function toggleMenu(){
+  document.getElementById("mobileMenu").classList.toggle("active");
+}
+
+function toggleSubmenu(event){
+  event.preventDefault();
+  document.getElementById("mobileSubmenu").classList.toggle("active");
+}
+</script>
+<script>
+const form = document.getElementById("contactForm");
+const estado = document.getElementById("estado");
+
+form.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const data = new FormData(form);
+
+    try{
+
+        const response = await fetch(
+            "https://formsubmit.co/ajax/contacto@canalrtv.com",
+            {
+                method: "POST",
+                body: data
+            }
+        );
+
+        const result = await response.json();
+
+        if(result.success){
+
+            estado.innerHTML =
+                "✅ Mensaje enviado correctamente";
+
+            form.reset();
+
+        }else{
+
+            estado.innerHTML =
+                "❌ Error al enviar el mensaje";
+
+        }
+
+    }catch(error){
+
+        estado.innerHTML =
+            "❌ Error de conexión";
+
+    }
+
+});
+</script>
+</body>
+</html>
