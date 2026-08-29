@@ -9,9 +9,9 @@
   --deportes: #1F8F5C;
   --politica: #B23A2E;
 
-  --font-display: "Big Shoulders Display", sans-serif;
-  --font-body: "Source Serif 4", serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Inter", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -203,6 +203,7 @@ nav a:hover { color: #ff2d2d; }
   max-width: 1100px;
   margin: 32px auto 0;
   padding: 0 24px;
+  overflow: hidden;
 }
 
 .carousel__track {
