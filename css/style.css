@@ -220,7 +220,7 @@ nav a:hover { color: #ff2d2d; }
 
 .carousel__slide {
   min-width: 100%;
-  height: 420px;
+  aspect-ratio: 21 / 8;
   background-size: cover;
   background-position: center;
   background-color: var(--linea);
@@ -244,10 +244,6 @@ nav a:hover { color: #ff2d2d; }
 }
 
 .carousel__dot.active { background: var(--wire-blue); }
-
-@media (max-width: 720px) {
-  .carousel__slide { height: 260px; }
-}
 
 /* ---------- Secciones y grilla de tarjetas ---------- */
 
