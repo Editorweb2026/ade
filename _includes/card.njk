@@ -2,7 +2,9 @@
   <a href="{{ noticia.url }}" class="card__link">
     <div class="card__img" style="background-image:url('{{ noticia.data.imagen }}')"></div>
     <div class="card__body">
-      <span class="eyebrow eyebrow--{{ noticia.data.categoria }}">{{ noticia.data.categoria }}</span>
+      {% for cat in noticia.data.categoria | comoLista %}
+        <span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>
+      {% endfor %}
       <h3 class="card__titulo">{{ noticia.data.title }}</h3>
       <p class="card__resumen">{{ noticia.data.resumen | truncar(25) }}</p>
       <time class="card__meta">{{ noticia.date | fecha }}</time>
