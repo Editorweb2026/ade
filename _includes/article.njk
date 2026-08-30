@@ -3,7 +3,9 @@ layout: base.njk
 ---
 <article class="articulo">
   <div class="articulo__body">
-    <span class="eyebrow eyebrow--{{ categoria }}">{{ categoria }}</span>
+    {% for cat in categoria | comoLista %}
+      <span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>
+    {% endfor %}
     <h1 class="articulo__titulo">{{ title }}</h1>
     <img class="articulo__imagen" src="{{ imagen }}" alt="{{ title }}">
     <time class="card__meta">{{ date | fecha }}</time>
