@@ -2,7 +2,7 @@
 title: Messi se despachó con cuatro goles en la goleada del Inter Miami ante Montréal
 date: 2026-08-29T23:14:00.000-03:00
 categoria: deportes
-imagen: /img/mls-resumen_34627.webp
+imagen: https://es-us.noticias.yahoo.com/deportes/messi-brill%C3%B3-poker-inter-miami-014000030.html
 resumen: "Lionel Messi volvió a ser la gran figura del Inter Miami y lo hizo a
   lo grande: marcó cuatro goles en la contundente victoria por 7-1 frente a
   Montréal, por una nueva jornada de la Major League Soccer."
