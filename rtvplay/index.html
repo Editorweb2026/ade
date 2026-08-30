@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5786465331307105"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/img/rtvlog.png">
+<title>Canal RTV Videos</title>
+<!-- =========================
+     OPEN GRAPH Y TWITTER CARD
+========================= -->
+<meta property="og:title" content="RTVplay">
+<meta property="og:description" content="Todo el contenido en RTVplay.">
+<meta property="og:image" content="https://www.canalrtv.com/img/play.png">
+<meta property="og:url" content="https://canalrtv.com">
+<meta property="og:type" content="website">
+
+<style>
+.logo{
+    position:absolute;
+    top:25px;
+    left:40px;
+    color:white;
+    font-size:42px;
+    font-weight:bold;
+    letter-spacing:2px;
+    z-index:1000;
+    text-decoration:none;
+}
+
+nav{
+    position:absolute;
+    top:35px;
+    right:60px;
+    display:flex;
+    gap:45px;
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff2d2d;
+}
+
+.dropdown{
+    position:relative;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:200px;
+    background:#111;
+    border-radius:8px;
+    overflow:hidden;
+    z-index:9999;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:12px 18px;
+    color:white;
+    text-decoration:none;
+}
+
+.dropdown-content a:hover{
+    background:#222;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+
+.menu-btn{
+    display:none;
+    position:absolute;
+    top:25px;
+    right:25px;
+    font-size:35px;
+    color:white;
+    cursor:pointer;
+    z-index:2000;
+}
+
+.mobile-menu{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:260px;
+    height:100vh;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    padding-top:100px;
+    transition:0.4s;
+    z-index:1500;
+}
+
+.mobile-menu a{
+    width:100%;
+    text-align:left !important;
+    color:white;
+    text-decoration:none;
+    padding:20px 30px;
+    font-size:22px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.mobile-submenu{
+    display:none;
+    width:100%;
+    background:rgba(255,255,255,0.05);
+}
+
+.mobile-submenu.active{
+    display:block;
+}
+
+.mobile-submenu a{
+    display:block;
+    width:100%;
+    padding:18px 20px 18px 60px !important;
+    font-size:20px !important;
+    line-height:1.5;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.mobile-menu.active{
+    right:0;
+}
+
+@media(max-width:900px){
+
+    nav{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .logo{
+        font-size:34px;
+        left:25px;
+        top:20px;
+    }
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+color:#fff;
+}
+
+.contenedor{
+    width:95%;
+    max-width:1400px;
+    margin:auto;
+    padding:20px;
+    margin-top:140px;
+}
+
+.player{
+display:none;
+width:100%;
+aspect-ratio:16/9;
+background:#000;
+border-radius:15px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.video-js{
+width:100%;
+height:100%;
+}
+
+.slider{
+display:flex;
+gap:15px;
+overflow-x:auto;
+scroll-behavior:smooth;
+padding-bottom:10px;
+margin-bottom:30px;
+}
+
+.slider::-webkit-scrollbar{
+height:8px;
+}
+
+.slider::-webkit-scrollbar-thumb{
+background:#444;
+border-radius:10px;
+}
+
+.slide{
+min-width:48%;
+cursor:pointer;
+transition:.3s;
+}
+
+.slide:hover{
+transform:scale(1.03);
+}
+
+.slide img{
+width:100%;
+height:130px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.slide h3{
+font-size:14px;
+padding-top:5px;
+}
+
+.grid-videos{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+gap:20px;
+}
+
+.video-card{
+cursor:pointer;
+transition:.3s;
+}
+
+.video-card:hover{
+transform:scale(1.03);
+}
+
+.video-card img{
+width:100%;
+height:140px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.video-card h4{
+margin-top:8px;
+font-size:14px;
+}
+
+@media(min-width:768px){
+
+.slide{
+min-width:24%;
+}
+
+.slide img{
+height:180px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+    </div>
+    <!-- MENU -->
+<a href="https://www.canalrtv.com/" class="logo">RTV</a>
+
+<nav>
+<a href="https://www.canalrtv.com/">Inicio</a>
+<a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+<div class="dropdown">
+<a href="https://www.canalrtv.com/mundial-2026">Mundial 2026 ▾</a>
+<div class="dropdown-content">
+<a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+<a href="https://www.canalrtv.com/estadios">Estadios</a>
+</div>
+</div>
+
+<a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+<a href="https://www.canalrtv.com/contacto/">Contacto</a>
+    <a href="https://www.canalrtv.com/programacion">Programacion</a>
+  <a href="https://www.canalrtv.com/rtvplay">
+        Rtvplay
+    </a>
+     <a href="https://www.canalrtv.com/política-dmca">
+        DMCA
+    </a>
+</nav>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<div class="mobile-menu" id="mobileMenu">
+<a href="https://www.canalrtv.com/">Inicio</a>
+<a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+<a href="#" onclick="toggleSubmenu(event)">Mundial 2026 ▾</a>
+
+<div class="mobile-submenu" id="mobileSubmenu">
+<a href="https://www.canalrtv.com/mundial-2026">Mundial 2026</a>
+<a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+<a href="https://www.canalrtv.com/estadios">Estadios</a>
+</div>
+
+<a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+<a href="https://www.canalrtv.com/contacto/">Contacto</a>
+    <a href="https://www.canalrtv.com/programacion">Programacion</a>
+  <a href="https://www.canalrtv.com/rtvplay">
+        Rtvplay
+    </a>
+     <a href="https://www.canalrtv.com/política-dmca">
+        DMCA
+    </a>
+</div>
+
+<div class="contenedor">
+
+<div class="player" id="playerContainer">
+
+<div id="jwPlayerContainer" style="width:100%;height:100%;"></div>
+
+</div>
+
+<div class="slider" id="sliderVideos"></div>
+
+<div class="grid-videos" id="gridVideos"></div>
+
+</div>
+
+<script src="//ssl.p.jwpcdn.com/player/v/8.38.0/jwplayer.js"></script>
+
+<script>
+
+const videos = [
+
+{
+titulo:"RTV EN VIVO",
+thumb:"/img/MIRA-EN-VIVO.webp",
+video:"https://liveedge.b-cdn.net/live/canal1/index.m3u8"
+},
+    
+{
+titulo:"ARGENTINA VS EGIPTO",
+thumb:"/img/ar-egi.webp",
+video:"https://ia800701.us.archive.org/23/items/argentina-vs-egipto_202607/ARGENTINA%20VS%20EGIPTO.ia.mp4"
+},
+
+{
+titulo:"PORTUGAL VS CROACIA",
+thumb:"/img/por-cro.webp",
+video:"https://ia600505.us.archive.org/22/items/portugal-vs-croacia/PORTUGAL%20VS%20CROACIA.ia.mp4"
+},
+
+{
+titulo:"ARGENTINA VS ARGELIA",
+thumb:"/img/ar-arg.webp",
+video:"https://ia601607.us.archive.org/1/items/argentina-vs-argelia/ARGENTINA%20VS%20ARGELIA.ia.mp4"
+},
+
+{
+titulo:"FRANCIA VS SENEGAL",
+thumb:"/img/fr-se.webp",
+video:"https://ia800905.us.archive.org/25/items/francia-vs-senegal/FRANCIA%20VS%20SENEGAL.ia.mp4"
+},
+
+{
+titulo:"PAISES BAJOS VS JAPON",
+thumb:"/img/ho-ja.webp",
+video:"https://ia601501.us.archive.org/30/items/paises-bajos-vs-japon/PAISES%20BAJOS%20VS%20JAPON.ia.mp4"
+},
+
+    
+{
+titulo:"ORIENTE VS BLOOMING",
+thumb:"/img/ori-blo.png",
+video:"https://ia600500.us.archive.org/2/items/blooming-vs-oriente/blooming%20vs%20oriente.mp4"
+},
+
+{
+titulo:"BOLIVIA VS IRAK",
+thumb:"/img/bo-ir.jpg",
+video:"https://ia801505.us.archive.org/30/items/captura-31-marzo-2026-10-06-45-p.-m./capture%20-%2031%20marzo%202026%20-%2010-06-45%20p.%C2%A0m..ia.mp4"
+},
+
+{
+titulo:"COLOMBIA VS BOLIVIA",
+thumb:"/img/co-bo.png",
+video:"https://ia803203.us.archive.org/7/items/capture-04-septiembre-2025-07-05-09-p.-m./capture%20-%2004%20septiembre%202025%20-%2007-05-09%20p.%C2%A0m..ia.mp4"
+},
+
+{
+titulo:"BOLIVIA VS CHILE",
+thumb:"/img/bo-chi.png",
+video:"https://ia801502.us.archive.org/22/items/capture-10-junio-2025-03-59-42-p.-m./capture%20-%2010%20junio%202025%20-%2003-59-42%20p.%C2%A0m..ia.mp4"
+},
+
+{
+titulo:"VENEZUELA VS BOLIVIA",
+thumb:"/img/ve-bo.png",
+video:"https://ia803202.us.archive.org/9/items/capture-06-junio-2025-05-56-46-p.-m./capture%20-%2006%20junio%202025%20-%2005-56-46%20p.%C2%A0m..ia.mp4"
+},
+
+{
+titulo:"FINAL COPA AMERICA 2024",
+thumb:"/img/ar-co.jpg",
+video:"https://ia801400.us.archive.org/20/items/final-argentina-colombia-completo/FINAL%20ARGENTINA%20-%20COLOMBIA%20COMPLETO.ia.mp4"
+},
+
+
+
+];
+
+const slider = document.getElementById("sliderVideos");
+const grid = document.getElementById("gridVideos");
+
+videos.forEach(item => {
+
+slider.innerHTML += `
+<div class="slide" onclick="cambiarVideo('${item.video}','${item.thumb}')">
+<img src="${item.thumb}">
+<h3>${item.titulo}</h3>
+</div>
+`;
+
+grid.innerHTML += `
+<div class="video-card" onclick="cambiarVideo('${item.video}','${item.thumb}')">
+<img src="${item.thumb}">
+<h4>${item.titulo}</h4>
+</div>
+`;
+
+});
+
+// Licencia de JW Player: la clave de abajo es la de la demo que compartiste.
+// Reemplázala por tu propia licencia (jwplayer.com) asociada a tu dominio antes de publicar.
+jwplayer.key = "uoW6qHjBL3KNudxKVnwa3rt5LlTakbko9e6aQ6VUyKQ=";
+
+let reproductor = null;
+
+function cambiarVideo(url,thumb){
+
+document.getElementById("playerContainer").style.display = "block";
+
+// Si ya existe un player, lo destruimos para levantar uno limpio con la nueva fuente.
+if(reproductor){
+    reproductor.remove();
+}
+
+reproductor = jwplayer("jwPlayerContainer");
+
+reproductor.setup({
+    file: url,
+    image: thumb,
+    width: "100%",
+    height: "100%",
+    aspectratio: "16:9",
+    autostart: false,
+    // preload:"auto" hace que el video empiece a descargarse/bufferearse
+    // apenas se hace clic en la miniatura, en vez de esperar al play.
+    preload: "auto",
+    hlsjsdefault: true,
+    playsinline: true
+});
+
+window.scrollTo({
+    top:0,
+    behavior:"smooth"
+});
+
+}
+
+
+</script>
+
+</body>
+</html>
