@@ -4,7 +4,7 @@
     <div class="card__body">
       <span class="eyebrow eyebrow--{{ noticia.data.categoria }}">{{ noticia.data.categoria }}</span>
       <h3 class="card__titulo">{{ noticia.data.title }}</h3>
-      <p class="card__resumen">{{ noticia.data.resumen }}</p>
+      <p class="card__resumen">{{ noticia.data.resumen | truncar(25) }}</p>
       <time class="card__meta">{{ noticia.date | fecha }}</time>
     </div>
   </a>
