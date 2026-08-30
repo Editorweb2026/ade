@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5786465331307105"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programacion - RTV</title>
+
+<link rel="icon" href="/img/rtvlog.webp">
+
+<style>
+
+/* =======================
+   MENU (MISMO QUE TODO)
+======================= */
+.logo{
+    position:absolute;
+    top:25px;
+    left:40px;
+    color:white;
+    font-size:42px;
+    font-weight:bold;
+    letter-spacing:2px;
+    z-index:1000;
+    text-decoration:none;
+}
+
+nav{
+    position:absolute;
+    top:35px;
+    right:60px;
+    display:flex;
+    gap:45px;
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff2d2d;
+}
+
+.dropdown{
+    position:relative;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:200px;
+    background:#111;
+    border-radius:8px;
+    overflow:hidden;
+    z-index:9999;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:12px 18px;
+    color:white;
+    text-decoration:none;
+}
+
+.dropdown-content a:hover{
+    background:#222;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+
+.menu-btn{
+    display:none;
+    position:absolute;
+    top:25px;
+    right:25px;
+    font-size:35px;
+    color:white;
+    cursor:pointer;
+    z-index:2000;
+}
+
+.mobile-menu{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:260px;
+    height:100vh;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    padding-top:100px;
+    transition:0.4s;
+    z-index:1500;
+}
+
+.mobile-menu a{
+    width:100%;
+    text-align:left !important;
+    color:white;
+    text-decoration:none;
+    padding:20px 30px;
+    font-size:22px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.mobile-submenu{
+    display:none;
+    width:100%;
+    background:rgba(255,255,255,0.05);
+}
+
+.mobile-submenu.active{
+    display:block;
+}
+
+.mobile-submenu a{
+    display:block;
+    width:100%;
+    padding:18px 20px 18px 60px !important;
+    font-size:20px !important;
+    line-height:1.5;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.mobile-menu.active{
+    right:0;
+}
+
+@media(max-width:900px){
+
+    nav{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .logo{
+        font-size:34px;
+        left:25px;
+        top:20px;
+    }
+}
+
+/* =======================
+   ESTILO SOBRE NOSOTROS
+======================= */
+body {
+  margin: 0;
+  padding-top: 100px;
+  background: #131313;
+  color: white;
+  font-family: Arial;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+    padding:80px 20px 50px;
+ line-height:1.8;
+}
+
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#071b3a,#0b4ea2);color:#fff}
+header{padding:60px 20px;text-align:center}
+h1{font-size:48px;margin:0}header p{color:#cfe3ff}
+.grid{
+    max-width:1300px;
+    margin:auto;
+    padding:20px;
+
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:28px;
+}
+.card{
+    flex:0 1 360px;
+    max-width:360px;
+
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+.card:before{content:"";position:absolute;top:-120%;left:-40%;width:40%;height:300%;background:rgba(255,255,255,.15);transform:rotate(25deg);transition:.6s}
+.card:hover:before{left:120%}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.program-logo{
+    width:300px;
+    height:300px;
+    margin:auto;
+    border-radius:16px;
+   background:transparent;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#0b4ea2;
+    font-weight:bold;
+    font-size:22px;
+    transition:.35s;
+}
+
+.program-logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.card:hover .program-logo{
+    transform:scale(1.12);
+}
+h3{margin:18px 0 8px}
+.time{color:#d9e8ff}
+a.btn{display:inline-block;margin-top:18px;padding:10px 18px;background:#ff7b00;color:#fff;text-decoration:none;border-radius:30px;font-weight:bold}
+footer{text-align:center;padding:40px;color:#cfe3ff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:36px}.logo{width:120px;height:120px}}
+
+@media(max-width:900px){
+
+    .card{
+        flex:0 1 calc(50% - 14px);
+        max-width:calc(50% - 14px);
+    }
+
+    h1{
+        font-size:36px;
+    }
+}
+
+@media(max-width:500px){
+
+    .card{
+        flex:0 1 calc(50% - 10px);
+        max-width:calc(50% - 10px);
+    }
+
+    .program-logo{
+        width:110px;
+        height:110px;
+    }
+}
+
+
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5786465331307105"
+     crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<!-- MENU -->
+<a href="https://www.canalrtv.com/" class="logo">RTV</a>
+
+<nav>
+<a href="https://www.canalrtv.com/">Inicio</a>
+<a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+<div class="dropdown">
+<a href="https://www.canalrtv.com/mundial-2026">Mundial 2026 ▾</a>
+<div class="dropdown-content">
+<a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+<a href="https://www.canalrtv.com/estadios">Estadios</a>
+</div>
+</div>
+
+<a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+<a href="https://www.canalrtv.com/contacto/">Contacto</a>
+<a href="https://www.canalrtv.com/programacion">En Vivo</a>
+  <a href="https://www.canalrtv.com/rtvplay">
+        Rtvplay
+    </a>
+     <a href="https://www.canalrtv.com/política-dmca">
+        DMCA
+    </a>
+</nav>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<div class="mobile-menu" id="mobileMenu">
+<a href="https://www.canalrtv.com/">Inicio</a>
+<a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+<a href="#" onclick="toggleSubmenu(event)">Mundial 2026 ▾</a>
+
+<div class="mobile-submenu" id="mobileSubmenu">
+<a href="https://www.canalrtv.com/mundial-2026">Mundial 2026</a>
+<a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+<a href="https://www.canalrtv.com/estadios">Estadios</a>
+</div>
+
+<a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+<a href="https://www.canalrtv.com/contacto/">Contacto</a>
+<a href="https://www.canalrtv.com/programacion">En Vivo</a>
+  <a href="https://www.canalrtv.com/rtvplay">
+        Rtvplay
+    </a>
+     <a href="https://www.canalrtv.com/política-dmca">
+        DMCA
+    </a>
+</div>
+
+<!-- CONTENIDO -->
+
+
+<header><h1>Grilla de Programas</h1><p>Conoce toda la programación oficial de Canal RTV.</p></header>
+<section class="grid">
+<div class="card"><div class="program-logo">
+    <img src="https://www.canalrtv.com/img/logoRTV-_1_.webp">
+</div><h3>RTV SPORT</h3><div class="time">🕒 Lunes a Viernes<br>18:00 - 19:00</div></div>
+<div class="card"><div class="program-logo">
+    <img src="https://www.canalrtv.com/img/AL-ANGULO.webp">
+</div><h3>AL ANGULO</h3><div class="time">🕒 Miercoles y Viernes<br>18:00 - 19:00</div></div>
+<div class="card"><div class="program-logo">
+    <img src="https://www.canalrtv.com/img/redea-en-la-mira.webp">
+</div><h3>REDES EN LA MIRA</h3><div class="time">🕒 Miercoles<br>17:30 - 18:00</div></div>
+<div class="card"><div class="program-logo">
+    <img src="https://www.canalrtv.com/img/FUNAME-ESTA-PNG.webp">
+</div><h3>FUNAME ESTA</h3><div class="time">🕒 Jueves<br>20:00 - 21:00</div></div>
+<div class="card"><div class="program-logo">
+    <img src="https://www.canalrtv.com/img/rtvte.webp">
+</div><h3>RTV PLAY</h3><div class="time">🕒 Partidos <br>00:00 - 00:00</div></div>
+
+</section><footer>© Canal RTV - Todos los derechos reservados</footer>
+
+
+
+
+
+
+
+
+
+
+</div>
+
+<script>
+
+
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'translateY(0)'}],{duration:600,fill:'forwards'})}}));document.querySelectorAll('.card').forEach(c=>{c.style.opacity=0;io.observe(c)});
+
+
+
+// MENU
+function toggleMenu(){
+  document.getElementById("mobileMenu").classList.toggle("active");
+}
+
+function toggleSubmenu(event){
+  event.preventDefault();
+  document.getElementById("mobileSubmenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
