@@ -280,51 +280,27 @@ height:180px;
 <a href="https://www.canalrtv.com/" class="logo">RTV</a>
 
 <nav>
-<a href="https://www.canalrtv.com/">Inicio</a>
-<a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+        <a href="https://www.canalrtv.com/">Inicio</a>
+        <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+        <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+        <a href="https://www.canalrtv.com/contacto/">Contacto</a>
+        <a href="https://www.canalrtv.com/programacion">Programación</a>
+        <a href="https://www.canalrtv.com/rtvplay">Rtvplay</a>
+        <a href="https://www.canalrtv.com/política-dmca">DMCA</a>
+      </nav>
 
-<div class="dropdown">
-<a href="https://www.canalrtv.com/mundial-2026">Mundial 2026 ▾</a>
-<div class="dropdown-content">
-<a href="https://www.canalrtv.com/posiciones">Posiciones</a>
-<a href="https://www.canalrtv.com/estadios">Estadios</a>
-</div>
-</div>
+      <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    </div>
 
-<a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
-<a href="https://www.canalrtv.com/contacto/">Contacto</a>
-    <a href="https://www.canalrtv.com/programacion">Programacion</a>
-  <a href="https://www.canalrtv.com/rtvplay">
-        Rtvplay
-    </a>
-     <a href="https://www.canalrtv.com/política-dmca">
-        DMCA
-    </a>
-</nav>
-
-<div class="menu-btn" onclick="toggleMenu()">☰</div>
-
-<div class="mobile-menu" id="mobileMenu">
-<a href="https://www.canalrtv.com/">Inicio</a>
-<a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
-<a href="#" onclick="toggleSubmenu(event)">Mundial 2026 ▾</a>
-
-<div class="mobile-submenu" id="mobileSubmenu">
-<a href="https://www.canalrtv.com/mundial-2026">Mundial 2026</a>
-<a href="https://www.canalrtv.com/posiciones">Posiciones</a>
-<a href="https://www.canalrtv.com/estadios">Estadios</a>
-</div>
-
-<a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
-<a href="https://www.canalrtv.com/contacto/">Contacto</a>
-    <a href="https://www.canalrtv.com/programacion">Programacion</a>
-  <a href="https://www.canalrtv.com/rtvplay">
-        Rtvplay
-    </a>
-     <a href="https://www.canalrtv.com/política-dmca">
-        DMCA
-    </a>
-</div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="https://www.canalrtv.com/">Inicio</a>
+      <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+      <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+      <a href="https://www.canalrtv.com/contacto/">Contacto</a>
+      <a href="https://www.canalrtv.com/programacion">Programación</a>
+      <a href="https://www.canalrtv.com/rtvplay">Rtvplay</a>
+      <a href="https://www.canalrtv.com/política-dmca">DMCA</a>
+    </div>
 
 <div class="contenedor">
 
@@ -348,74 +324,74 @@ const videos = [
 
 {
 titulo:"RTV EN VIVO",
-thumb:"/img/MIRA-EN-VIVO.webp",
+thumb:"/img/portada.webp",
 video:"https://liveedge.b-cdn.net/live/canal1/index.m3u8"
 },
     
 {
 titulo:"ARGENTINA VS EGIPTO",
-thumb:"/img/ar-egi.webp",
+thumb:"/img/play/ar-egi.webp",
 video:"https://ia800701.us.archive.org/23/items/argentina-vs-egipto_202607/ARGENTINA%20VS%20EGIPTO.ia.mp4"
 },
 
 {
 titulo:"PORTUGAL VS CROACIA",
-thumb:"/img/por-cro.webp",
+thumb:"/img/play/por-cro.webp",
 video:"https://ia600505.us.archive.org/22/items/portugal-vs-croacia/PORTUGAL%20VS%20CROACIA.ia.mp4"
 },
 
 {
 titulo:"ARGENTINA VS ARGELIA",
-thumb:"/img/ar-arg.webp",
+thumb:"/img/play/ar-arg.webp",
 video:"https://ia601607.us.archive.org/1/items/argentina-vs-argelia/ARGENTINA%20VS%20ARGELIA.ia.mp4"
 },
 
 {
 titulo:"FRANCIA VS SENEGAL",
-thumb:"/img/fr-se.webp",
+thumb:"/img/play/fr-se.webp",
 video:"https://ia800905.us.archive.org/25/items/francia-vs-senegal/FRANCIA%20VS%20SENEGAL.ia.mp4"
 },
 
 {
 titulo:"PAISES BAJOS VS JAPON",
-thumb:"/img/ho-ja.webp",
+thumb:"/img/play/ho-ja.webp",
 video:"https://ia601501.us.archive.org/30/items/paises-bajos-vs-japon/PAISES%20BAJOS%20VS%20JAPON.ia.mp4"
 },
 
     
 {
 titulo:"ORIENTE VS BLOOMING",
-thumb:"/img/ori-blo.png",
+thumb:"/img/play/ori-blo.png",
 video:"https://ia600500.us.archive.org/2/items/blooming-vs-oriente/blooming%20vs%20oriente.mp4"
 },
 
 {
 titulo:"BOLIVIA VS IRAK",
-thumb:"/img/bo-ir.jpg",
+thumb:"/img/play/bo-ir.jpg",
 video:"https://ia801505.us.archive.org/30/items/captura-31-marzo-2026-10-06-45-p.-m./capture%20-%2031%20marzo%202026%20-%2010-06-45%20p.%C2%A0m..ia.mp4"
 },
 
 {
 titulo:"COLOMBIA VS BOLIVIA",
-thumb:"/img/co-bo.png",
+thumb:"/img/play/co-bo.png",
 video:"https://ia803203.us.archive.org/7/items/capture-04-septiembre-2025-07-05-09-p.-m./capture%20-%2004%20septiembre%202025%20-%2007-05-09%20p.%C2%A0m..ia.mp4"
 },
 
 {
 titulo:"BOLIVIA VS CHILE",
-thumb:"/img/bo-chi.png",
+thumb:"/img/play/bo-chi.png",
 video:"https://ia801502.us.archive.org/22/items/capture-10-junio-2025-03-59-42-p.-m./capture%20-%2010%20junio%202025%20-%2003-59-42%20p.%C2%A0m..ia.mp4"
 },
 
 {
 titulo:"VENEZUELA VS BOLIVIA",
-thumb:"/img/ve-bo.png",
+thumb:"/img/play/ve-bo.png",
 video:"https://ia803202.us.archive.org/9/items/capture-06-junio-2025-05-56-46-p.-m./capture%20-%2006%20junio%202025%20-%2005-56-46%20p.%C2%A0m..ia.mp4"
 },
 
 {
 titulo:"FINAL COPA AMERICA 2024",
-thumb:"/img/ar-co.jpg",
+thumb:"/img/play/ar-co.jpg",
 video:"https://ia801400.us.archive.org/20/items/final-argentina-colombia-completo/FINAL%20ARGENTINA%20-%20COLOMBIA%20COMPLETO.ia.mp4"
 },
 
