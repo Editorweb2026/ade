@@ -21,6 +21,18 @@ module.exports = function (eleventyConfig) {
     return partes.slice(0, palabras).join(" ") + "…";
   });
 
+  // Convierte una categoría (texto suelto o lista) siempre en lista, para poder recorrerla igual en las plantillas
+  eleventyConfig.addFilter("comoLista", (valor) => {
+    if (!valor) return [];
+    return Array.isArray(valor) ? valor : [valor];
+  });
+
+  function categoriasDe(item) {
+    const cat = item.data.categoria;
+    if (!cat) return [];
+    return Array.isArray(cat) ? cat : [cat];
+  }
+
   // Todas las noticias, más nuevas primero
   eleventyConfig.addCollection("noticias", function (collectionApi) {
     return collectionApi
@@ -29,14 +41,15 @@ module.exports = function (eleventyConfig) {
   });
 
   // Agrupadas por categoría: collections.porCategoria.deportes, .politica, etc.
+  // Si una noticia tiene varias categorías, aparece en cada una de ellas.
   eleventyConfig.addCollection("porCategoria", function (collectionApi) {
     const items = collectionApi.getFilteredByGlob("noticias/*.md");
     const agrupadas = {};
     items.forEach((item) => {
-      const cat = item.data.categoria;
-      if (!cat) return;
-      if (!agrupadas[cat]) agrupadas[cat] = [];
-      agrupadas[cat].push(item);
+      categoriasDe(item).forEach((cat) => {
+        if (!agrupadas[cat]) agrupadas[cat] = [];
+        agrupadas[cat].push(item);
+      });
     });
     Object.keys(agrupadas).forEach((cat) => {
       agrupadas[cat].sort((a, b) => b.date - a.date);
