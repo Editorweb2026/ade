@@ -13,6 +13,14 @@ module.exports = function (eleventyConfig) {
     });
   });
 
+  // Corta un texto largo a N palabras y le agrega "…"
+  eleventyConfig.addFilter("truncar", (texto, palabras = 25) => {
+    if (!texto) return "";
+    const partes = texto.trim().split(/\s+/);
+    if (partes.length <= palabras) return texto;
+    return partes.slice(0, palabras).join(" ") + "…";
+  });
+
   // Todas las noticias, más nuevas primero
   eleventyConfig.addCollection("noticias", function (collectionApi) {
     return collectionApi
