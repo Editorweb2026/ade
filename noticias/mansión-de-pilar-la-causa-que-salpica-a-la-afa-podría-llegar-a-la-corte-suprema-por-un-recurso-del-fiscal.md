@@ -3,7 +3,7 @@ title: "Mansión de Pilar: la causa que salpica a la AFA podría llegar a la Cor
   Suprema por un recurso del fiscal"
 date: 2026-08-30T01:21:00.000-03:00
 categoria: politica
-imagen: https://tn.com.ar/resizer/v2/el-drone-de-tn-muestra-el-tamano-del-nuevo-predio-foto-tn-3URD5RBK35C2XCTSHSRHOU3SOU.jpeg?auth=0537d48cfd9ec70d81190610532748a043d2d8db20310e76f6cf27930e1a82b1&width=1440
+imagen: /img/el-drone-de-tn-muestra-el-tamano-del-nuevo-predio-foto-tn-3urd5rbk35c2xctshsrhou3sou.avif
 resumen: La causa por la mansión de Pilar, que podría salpicar a dirigentes de
   la Asociación del Fútbol Argentino (AFA), podría quedar a un paso de llegar a
   la Corte Suprema. El fiscal general ante la Cámara de Casación, Mario Villar,
