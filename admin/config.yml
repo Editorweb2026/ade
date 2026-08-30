@@ -20,7 +20,7 @@ collections:
       - label: "Categoría"
         name: "categoria"
         widget: "select"
-        options: ["deportes", "politica", "internacional", "entretenimiento"]
+        options: ["deportes", "politica", "internacional", "entretenimiento", "Policiales"]
       - { label: "Imagen", name: "imagen", widget: "image" }
       - { label: "Resumen", name: "resumen", widget: "text" }
       - { label: "Cuerpo de la noticia", name: "body", widget: "markdown" }
