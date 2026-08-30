@@ -11,6 +11,8 @@
   --mundo: #7A3FC2;
   --economia: #B8860B;
   --entretenimiento: #D6336C;
+  --internacional: #0E7C86;
+  --policiales: #4A4E69;
 
   --font-display: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
@@ -193,6 +195,7 @@ nav a:hover { color: #ff2d2d; }
   letter-spacing: 0.1em;
   padding: 3px 8px;
   margin-bottom: 10px;
+  margin-right: 6px;
   color: #fff;
   background: var(--muted);
 }
@@ -202,6 +205,8 @@ nav a:hover { color: #ff2d2d; }
 .eyebrow--mundo { background: var(--mundo); }
 .eyebrow--economia { background: var(--economia); }
 .eyebrow--entretenimiento { background: var(--entretenimiento); }
+.eyebrow--internacional { background: var(--internacional); }
+.eyebrow--policiales { background: var(--policiales); }
 
 /* ---------- Carrusel de fotos ---------- */
 
@@ -269,6 +274,8 @@ nav a:hover { color: #ff2d2d; }
 .seccion--mundo .seccion__titulo { border-color: var(--mundo); }
 .seccion--economia .seccion__titulo { border-color: var(--economia); }
 .seccion--entretenimiento .seccion__titulo { border-color: var(--entretenimiento); }
+.seccion--internacional .seccion__titulo { border-color: var(--internacional); }
+.seccion--policiales .seccion__titulo { border-color: var(--policiales); }
 
 .grid {
   display: grid;
@@ -352,6 +359,14 @@ nav a:hover { color: #ff2d2d; }
 }
 
 .articulo__contenido p { margin: 0 0 18px; }
+
+.articulo__contenido img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 20px 0;
+  border: 1px solid var(--linea);
+}
 
 .articulo__contenido h2,
 .articulo__contenido h3 {
