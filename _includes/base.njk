@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/img/rtvlog.png?v=2">
-  <title>{{ title }} · Canal Rtv</title>
+  <title>{{ title }} · La Central</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=7">
+  <link rel="stylesheet" href="/css/style.css?v=8">
 </head>
 <body>
 
@@ -18,6 +18,15 @@
       <nav>
         <a href="https://www.canalrtv.com/">Inicio</a>
         <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+        <div class="dropdown">
+          <a href="https://www.canalrtv.com/mundial-2026">Mundial 2026 ▾</a>
+          <div class="dropdown-content">
+            <a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+            <a href="https://www.canalrtv.com/estadios">Estadios</a>
+          </div>
+        </div>
+
         <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
         <a href="https://www.canalrtv.com/contacto/">Contacto</a>
         <a href="https://www.canalrtv.com/programacion">Programación</a>
@@ -31,6 +40,14 @@
     <div class="mobile-menu" id="mobileMenu">
       <a href="https://www.canalrtv.com/">Inicio</a>
       <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+      <a href="#" onclick="toggleSubmenu(event)">Mundial 2026 ▾</a>
+
+      <div class="mobile-submenu" id="mobileSubmenu">
+        <a href="https://www.canalrtv.com/mundial-2026">Mundial 2026</a>
+        <a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+        <a href="https://www.canalrtv.com/estadios">Estadios</a>
+      </div>
+
       <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
       <a href="https://www.canalrtv.com/contacto/">Contacto</a>
       <a href="https://www.canalrtv.com/programacion">Programación</a>
