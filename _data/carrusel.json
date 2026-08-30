@@ -1,5 +1,5 @@
 [
   { "imagen": "img/westone%20car.jpg", "alt": "Foto 1" },
-  { "imagen": "https://picsum.photos/id/1015/1400/500", "alt": "Foto 2" },
-  { "imagen": "https://picsum.photos/id/1025/1400/500", "alt": "Foto 3" }
+  { "imagen": "/img/rtvcar.webp", "alt": "Foto 2" },
+  { "imagen": "/img/rtvplaycarr.webp", "alt": "Foto 3" }
 ]
