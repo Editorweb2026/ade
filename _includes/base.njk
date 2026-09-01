@@ -1,19 +1,85 @@
----
-layout: base.njk
----
-<article class="articulo">
-  <div class="articulo__body">
-    {% for cat in categoria | comoLista %}
-      <span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>
-    {% endfor %}
-    <h1 class="articulo__titulo">{{ title }}</h1>
-    <img class="articulo__imagen" src="{{ imagen }}" alt="{{ title }}">
-    {% if imagenCredito %}
-      <p class="articulo__credito">{{ imagenCredito }}</p>
-    {% endif %}
-    <time class="card__meta">{{ date | fecha }}</time>
-    <div class="articulo__contenido">
-      {{ content | safe }}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/img/rtvlog.png?v=2">
+  <title>{{ title }} · La Central</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="https://www.canalrtv.com/" class="logo">RTV</a>
+
+      <nav>
+        <a href="https://www.canalrtv.com/">Inicio</a>
+        <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+        <div class="dropdown">
+          <a href="https://www.canalrtv.com/mundial-2026">Mundial 2026 ▾</a>
+          <div class="dropdown-content">
+            <a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+            <a href="https://www.canalrtv.com/estadios">Estadios</a>
+          </div>
+        </div>
+
+        <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+        <a href="https://www.canalrtv.com/contacto/">Contacto</a>
+        <a href="https://www.canalrtv.com/programacion">Programación</a>
+        <a href="https://www.canalrtv.com/rtvplay">Rtvplay</a>
+        <a href="https://www.canalrtv.com/política-dmca">DMCA</a>
+      </nav>
+
+      <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="https://www.canalrtv.com/">Inicio</a>
+      <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+      <a href="#" onclick="toggleSubmenu(event)">Mundial 2026 ▾</a>
+
+      <div class="mobile-submenu" id="mobileSubmenu">
+        <a href="https://www.canalrtv.com/mundial-2026">Mundial 2026</a>
+        <a href="https://www.canalrtv.com/posiciones">Posiciones</a>
+        <a href="https://www.canalrtv.com/estadios">Estadios</a>
+      </div>
+
+      <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+      <a href="https://www.canalrtv.com/contacto/">Contacto</a>
+      <a href="https://www.canalrtv.com/programacion">Programación</a>
+      <a href="https://www.canalrtv.com/rtvplay">Rtvplay</a>
+      <a href="https://www.canalrtv.com/política-dmca">DMCA</a>
+    </div>
+  </header>
+
+  <div class="ticker" aria-label="Últimos titulares">
+    <div class="ticker__track">
+      {% for noticia in collections.noticias %}
+        <a class="ticker__item" href="{{ noticia.url }}">{{ noticia.data.title }}</a>
+      {% endfor %}
+      {% for noticia in collections.noticias %}
+        <a class="ticker__item" href="{{ noticia.url }}" aria-hidden="true">{{ noticia.data.title }}</a>
+      {% endfor %}
     </div>
   </div>
-</article>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById("mobileMenu").classList.toggle("active");
+    }
+    function toggleSubmenu(event){
+      event.preventDefault();
+      document.getElementById("mobileSubmenu").classList.toggle("active");
+    }
+  </script>
+
+</body>
+</html>
