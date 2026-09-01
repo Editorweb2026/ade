@@ -7,7 +7,7 @@
   <title>{{ title }} · La Central</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=10">
+  <link rel="stylesheet" href="/css/style.css?v=11">
 </head>
 <body>
 
@@ -26,14 +26,6 @@
             {% for cat in collections.categoriasLista %}
               <a href="/categorias/{{ cat.nombre }}/">{{ cat.nombre }}</a>
             {% endfor %}
-          </div>
-        </div>
-
-        <div class="dropdown">
-          <a href="https://www.canalrtv.com/mundial-2026">Mundial 2026 ▾</a>
-          <div class="dropdown-content">
-            <a href="https://www.canalrtv.com/posiciones">Posiciones</a>
-            <a href="https://www.canalrtv.com/estadios">Estadios</a>
           </div>
         </div>
 
@@ -57,13 +49,6 @@
         {% for cat in collections.categoriasLista %}
           <a href="/categorias/{{ cat.nombre }}/">{{ cat.nombre }}</a>
         {% endfor %}
-      </div>
-
-      <a href="#" onclick="toggleSubmenu(event, 'mobileSubmenuMundial')">Mundial 2026 ▾</a>
-      <div class="mobile-submenu" id="mobileSubmenuMundial">
-        <a href="https://www.canalrtv.com/mundial-2026">Mundial 2026</a>
-        <a href="https://www.canalrtv.com/posiciones">Posiciones</a>
-        <a href="https://www.canalrtv.com/estadios">Estadios</a>
       </div>
 
       <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
