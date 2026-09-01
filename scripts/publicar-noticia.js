@@ -54,32 +54,30 @@ async function llamarGemini(prompt) {
   return data.candidates[0].content.parts[0].text.trim();
 }
 
-async function buscarImagenWikimedia(consulta) {
-  const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
-    consulta
-  )}&gsrlimit=6&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata&format=json&origin=*`;
-  const res = await fetch(url);
+async function buscarImagen(consulta, soloWikimedia = true) {
+  const params = new URLSearchParams({
+    q: consulta,
+    license_type: "commercial",
+    mature: "false",
+    page_size: "6",
+  });
+  if (soloWikimedia) params.set("source", "wikimedia");
+
+  const url = `https://api.openverse.org/v1/images/?${params.toString()}`;
+  const res = await fetch(url, { headers: { "User-Agent": "rtv-noticias-bot/1.0 (sitio de noticias)" } });
   const data = await res.json();
 
-  if (data.error) {
-    console.log(`Error de la API de Wikimedia para "${consulta}":`, JSON.stringify(data.error));
+  if (!res.ok) {
+    console.log(`Error de Openverse para "${consulta}":`, JSON.stringify(data));
+    return null;
+  }
+  if (!data.results || data.results.length === 0) {
+    console.log(`Sin resultados en Openverse para: "${consulta}" (solo Wikimedia: ${soloWikimedia})`);
     return null;
   }
 
-  const pages = data?.query?.pages;
-  if (!pages) {
-    console.log(`Sin resultados en Wikimedia para: "${consulta}"`);
-    return null;
-  }
-
-  for (const key in pages) {
-    const info = pages[key].imageinfo?.[0];
-    if (!info || !/\.(jpg|jpeg|png)$/i.test(info.url)) continue;
-    const meta = info.extmetadata || {};
-    const autor = (meta.Artist?.value || "Wikimedia Commons").replace(/<[^>]+>/g, "").trim();
-    return { url: info.url, autor: autor || "Wikimedia Commons" };
-  }
-  return null;
+  const item = data.results[0];
+  return { url: item.url, autor: item.creator || "Wikimedia Commons" };
 }
 
 async function main() {
@@ -137,9 +135,10 @@ Texto: ${textoOriginal}`;
   };
 
   let imagen = null;
-  if (palabrasImagen) imagen = await buscarImagenWikimedia(palabrasImagen);
-  if (!imagen) imagen = await buscarImagenWikimedia(categoriaEnIngles[fuente.categoria] || fuente.categoria);
-  if (!imagen) imagen = await buscarImagenWikimedia("news");
+  if (palabrasImagen) imagen = await buscarImagen(palabrasImagen, true);
+  if (!imagen && palabrasImagen) imagen = await buscarImagen(palabrasImagen, false);
+  if (!imagen) imagen = await buscarImagen(categoriaEnIngles[fuente.categoria] || fuente.categoria, false);
+  if (!imagen) imagen = await buscarImagen("news", false);
 
   console.log("Palabras usadas para la foto:", palabrasImagen || "(respaldo)");
   console.log("Imagen encontrada:", imagen ? imagen.url : "NINGUNA");
