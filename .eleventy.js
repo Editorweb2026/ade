@@ -33,17 +33,7 @@ module.exports = function (eleventyConfig) {
     return Array.isArray(cat) ? cat : [cat];
   }
 
-  // Todas las noticias, más nuevas primero
-  eleventyConfig.addCollection("noticias", function (collectionApi) {
-    return collectionApi
-      .getFilteredByGlob("noticias/*.md")
-      .sort((a, b) => b.date - a.date);
-  });
-
-  // Agrupadas por categoría: collections.porCategoria.deportes, .politica, etc.
-  // Si una noticia tiene varias categorías, aparece en cada una de ellas.
-  eleventyConfig.addCollection("porCategoria", function (collectionApi) {
-    const items = collectionApi.getFilteredByGlob("noticias/*.md");
+  function agruparPorCategoria(items) {
     const agrupadas = {};
     items.forEach((item) => {
       categoriasDe(item).forEach((cat) => {
@@ -55,6 +45,28 @@ module.exports = function (eleventyConfig) {
       agrupadas[cat].sort((a, b) => b.date - a.date);
     });
     return agrupadas;
+  }
+
+  // Todas las noticias, más nuevas primero
+  eleventyConfig.addCollection("noticias", function (collectionApi) {
+    return collectionApi
+      .getFilteredByGlob("noticias/*.md")
+      .sort((a, b) => b.date - a.date);
+  });
+
+  // Agrupadas por categoría: collections.porCategoria.deportes, .politica, etc.
+  // Si una noticia tiene varias categorías, aparece en cada una de ellas.
+  eleventyConfig.addCollection("porCategoria", function (collectionApi) {
+    return agruparPorCategoria(collectionApi.getFilteredByGlob("noticias/*.md"));
+  });
+
+  // Lo mismo, pero como lista [{ nombre, noticias }], para recorrer en orden
+  // y para generar una página por categoría automáticamente (pagination).
+  eleventyConfig.addCollection("categoriasLista", function (collectionApi) {
+    const agrupadas = agruparPorCategoria(collectionApi.getFilteredByGlob("noticias/*.md"));
+    return Object.keys(agrupadas)
+      .sort()
+      .map((nombre) => ({ nombre, noticias: agrupadas[nombre] }));
   });
 
   return {
