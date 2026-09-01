@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Noticias
+permalink: "/noticias/index.html"
+---
+<section class="seccion" style="margin-top: 32px;">
+  <h1 class="seccion__titulo">Noticias</h1>
+</section>
+
+{% for cat in collections.categoriasLista %}
+<section class="fila-categoria seccion--{{ cat.nombre }}">
+  <h2 class="fila-categoria__titulo">{{ cat.nombre }}</h2>
+  <div class="fila-scroll">
+    {% for noticia in cat.noticias.slice(0, 20) %}
+      {% include "card.njk" %}
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

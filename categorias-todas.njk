@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: Categorías
+permalink: "/categorias/index.html"
+---
+<section class="seccion" style="margin-top: 32px;">
+  <h1 class="seccion__titulo">Categorías</h1>
+  <div class="lista-categorias">
+    {% for cat in collections.categoriasLista %}
+      <a href="/categorias/{{ cat.nombre }}/" class="chip-categoria chip-categoria--{{ cat.nombre }}">
+        {{ cat.nombre }} <span class="chip-categoria__cantidad">({{ cat.noticias.length }})</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

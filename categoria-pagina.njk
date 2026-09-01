@@ -1,0 +1,17 @@
+---
+layout: base.njk
+pagination:
+  data: collections.categoriasLista
+  size: 1
+  alias: cat
+permalink: "/categorias/{{ cat.nombre }}/index.html"
+title: "{{ cat.nombre }}"
+---
+<section class="seccion" style="margin-top: 32px;">
+  <h1 class="seccion__titulo">{{ cat.nombre }}</h1>
+  <div class="grid">
+    {% for noticia in cat.noticias %}
+      {% include "card.njk" %}
+    {% endfor %}
+  </div>
+</section>
