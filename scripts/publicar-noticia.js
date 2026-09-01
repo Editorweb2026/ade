@@ -49,7 +49,18 @@ async function llamarGemini(prompt, intento = 1) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
   });
-  const data = await res.json();
+  const texto = await res.text();
+  let data;
+  try {
+    data = JSON.parse(texto);
+  } catch {
+    if (intento < 4) {
+      console.log(`Gemini devolvió algo raro (no JSON), reintentando en 15s (intento ${intento + 1} de 4)...`);
+      await new Promise((r) => setTimeout(r, 15000));
+      return llamarGemini(prompt, intento + 1);
+    }
+    throw new Error("Gemini devolvió una respuesta no válida varias veces seguidas.");
+  }
 
   if (!res.ok) {
     const esSaturacion = data?.error?.status === "UNAVAILABLE" || res.status === 503;
@@ -64,29 +75,42 @@ async function llamarGemini(prompt, intento = 1) {
 }
 
 async function buscarImagen(consulta, soloWikimedia = true) {
-  const params = new URLSearchParams({
-    q: consulta,
-    license_type: "commercial",
-    mature: "false",
-    page_size: "6",
-  });
-  if (soloWikimedia) params.set("source", "wikimedia");
+  try {
+    const params = new URLSearchParams({
+      q: consulta,
+      license_type: "commercial",
+      mature: "false",
+      page_size: "6",
+    });
+    if (soloWikimedia) params.set("source", "wikimedia");
 
-  const url = `https://api.openverse.org/v1/images/?${params.toString()}`;
-  const res = await fetch(url, { headers: { "User-Agent": "rtv-noticias-bot/1.0 (sitio de noticias)" } });
-  const data = await res.json();
+    const url = `https://api.openverse.org/v1/images/?${params.toString()}`;
+    const res = await fetch(url, { headers: { "User-Agent": "rtv-noticias-bot/1.0 (sitio de noticias)" } });
+    const texto = await res.text();
 
-  if (!res.ok) {
-    console.log(`Error de Openverse para "${consulta}":`, JSON.stringify(data));
+    let data;
+    try {
+      data = JSON.parse(texto);
+    } catch {
+      console.log(`Openverse devolvió algo raro (no JSON) para "${consulta}", status ${res.status}`);
+      return null;
+    }
+
+    if (!res.ok) {
+      console.log(`Error de Openverse para "${consulta}":`, JSON.stringify(data));
+      return null;
+    }
+    if (!data.results || data.results.length === 0) {
+      console.log(`Sin resultados en Openverse para: "${consulta}" (solo Wikimedia: ${soloWikimedia})`);
+      return null;
+    }
+
+    const item = data.results[0];
+    return { url: item.url, autor: item.creator || "Wikimedia Commons" };
+  } catch (err) {
+    console.log(`Fallo la búsqueda de imagen para "${consulta}":`, err.message);
     return null;
   }
-  if (!data.results || data.results.length === 0) {
-    console.log(`Sin resultados en Openverse para: "${consulta}" (solo Wikimedia: ${soloWikimedia})`);
-    return null;
-  }
-
-  const item = data.results[0];
-  return { url: item.url, autor: item.creator || "Wikimedia Commons" };
 }
 
 async function main() {
