@@ -61,7 +61,10 @@ async function buscarImagenWikimedia(consulta) {
   const res = await fetch(url);
   const data = await res.json();
   const pages = data?.query?.pages;
-  if (!pages) return null;
+  if (!pages) {
+    console.log(`Sin resultados en Wikimedia para: "${consulta}"`);
+    return null;
+  }
 
   for (const key in pages) {
     const info = pages[key].imageinfo?.[0];
@@ -100,6 +103,7 @@ Respondé EXACTAMENTE con este formato, sin texto extra antes ni después:
 
 TITULO: (un título propio, distinto al original, sobre el mismo hecho)
 RESUMEN: (una sola línea, máximo 30 palabras)
+PALABRAS_IMAGEN: (2 a 4 palabras clave en inglés, simples, para buscar una foto relacionada en un banco de imágenes, ej: bolivia president press conference)
 CUERPO: (3 a 5 párrafos separados por saltos de línea dobles)
 
 Noticia original:
@@ -110,22 +114,37 @@ Texto: ${textoOriginal}`;
 
   const tituloMatch = respuesta.match(/TITULO:\s*(.+)/);
   const resumenMatch = respuesta.match(/RESUMEN:\s*(.+)/);
+  const palabrasImagenMatch = respuesta.match(/PALABRAS_IMAGEN:\s*(.+)/);
   const cuerpoMatch = respuesta.match(/CUERPO:\s*([\s\S]+)/);
 
   const titulo = (tituloMatch ? tituloMatch[1] : tituloOriginal).trim();
   const resumen = (resumenMatch ? resumenMatch[1] : "").trim();
+  const palabrasImagen = (palabrasImagenMatch ? palabrasImagenMatch[1] : "").trim();
   const cuerpo = (cuerpoMatch ? cuerpoMatch[1] : respuesta).trim();
 
-  const imagen =
-    (await buscarImagenWikimedia(titulo)) || (await buscarImagenWikimedia(fuente.categoria));
+  const categoriaEnIngles = {
+    deportes: "sports",
+    politica: "politics",
+    internacional: "world news",
+    entretenimiento: "entertainment",
+    policiales: "police",
+  };
 
-  const fecha = new Date().toISOString().slice(0, 10);
+  let imagen = null;
+  if (palabrasImagen) imagen = await buscarImagenWikimedia(palabrasImagen);
+  if (!imagen) imagen = await buscarImagenWikimedia(categoriaEnIngles[fuente.categoria] || fuente.categoria);
+  if (!imagen) imagen = await buscarImagenWikimedia("news");
+
+  console.log("Palabras usadas para la foto:", palabrasImagen || "(respaldo)");
+  console.log("Imagen encontrada:", imagen ? imagen.url : "NINGUNA");
+
+  const fecha = new Date().toISOString();
   const slug = `${slugify(titulo)}-${Date.now().toString().slice(-5)}`;
 
   const lineasFrontmatter = [
     "---",
     `title: "${titulo.replace(/"/g, '\\"')}"`,
-    `date: ${fecha}`,
+    `date: "${fecha}"`,
     `categoria: ${fuente.categoria}`,
     `imagen: "${imagen ? imagen.url : ""}"`,
   ];
