@@ -398,3 +398,82 @@ a:focus-visible {
   outline: 3px solid var(--wire-blue);
   outline-offset: 2px;
 }
+
+/* ---------- Página /noticias/: filas horizontales por categoría ---------- */
+
+.fila-categoria {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding: 0 24px;
+}
+
+.fila-categoria__titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding-bottom: 8px;
+  margin: 0 0 16px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.fila-categoria.seccion--deportes .fila-categoria__titulo { border-color: var(--deportes); }
+.fila-categoria.seccion--politica .fila-categoria__titulo { border-color: var(--politica); }
+.fila-categoria.seccion--mundo .fila-categoria__titulo { border-color: var(--mundo); }
+.fila-categoria.seccion--economia .fila-categoria__titulo { border-color: var(--economia); }
+.fila-categoria.seccion--entretenimiento .fila-categoria__titulo { border-color: var(--entretenimiento); }
+.fila-categoria.seccion--internacional .fila-categoria__titulo { border-color: var(--internacional); }
+.fila-categoria.seccion--policiales .fila-categoria__titulo { border-color: var(--policiales); }
+
+.fila-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fila-scroll .card {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+}
+
+.fila-scroll::-webkit-scrollbar { height: 8px; }
+.fila-scroll::-webkit-scrollbar-thumb { background: var(--linea); border-radius: 4px; }
+
+/* ---------- Página /categorias/: lista de chips ---------- */
+
+.lista-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chip-categoria {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chip-categoria--deportes { background: var(--deportes); }
+.chip-categoria--politica { background: var(--politica); }
+.chip-categoria--mundo { background: var(--mundo); }
+.chip-categoria--economia { background: var(--economia); }
+.chip-categoria--entretenimiento { background: var(--entretenimiento); }
+.chip-categoria--internacional { background: var(--internacional); }
+.chip-categoria--policiales { background: var(--policiales); }
+
+.chip-categoria__cantidad {
+  opacity: 0.75;
+  font-weight: normal;
+}
