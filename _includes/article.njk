@@ -8,6 +8,9 @@ layout: base.njk
     {% endfor %}
     <h1 class="articulo__titulo">{{ title }}</h1>
     <img class="articulo__imagen" src="{{ imagen }}" alt="{{ title }}">
+    {% if imagenCredito %}
+      <p class="articulo__credito">{{ imagenCredito }}</p>
+    {% endif %}
     <time class="card__meta">{{ date | fecha }}</time>
     <div class="articulo__contenido">
       {{ content | safe }}
