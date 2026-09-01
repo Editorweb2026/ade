@@ -42,7 +42,7 @@ function slugify(texto) {
     .slice(0, 80);
 }
 
-async function llamarGemini(prompt) {
+async function llamarGemini(prompt, intento = 1) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${GEMINI_API_KEY}`;
   const res = await fetch(url, {
     method: "POST",
@@ -50,7 +50,16 @@ async function llamarGemini(prompt) {
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
   });
   const data = await res.json();
-  if (!res.ok) throw new Error("Error de Gemini: " + JSON.stringify(data));
+
+  if (!res.ok) {
+    const esSaturacion = data?.error?.status === "UNAVAILABLE" || res.status === 503;
+    if (esSaturacion && intento < 4) {
+      console.log(`Gemini saturado, reintentando en 15s (intento ${intento + 1} de 4)...`);
+      await new Promise((r) => setTimeout(r, 15000));
+      return llamarGemini(prompt, intento + 1);
+    }
+    throw new Error("Error de Gemini: " + JSON.stringify(data));
+  }
   return data.candidates[0].content.parts[0].text.trim();
 }
 
