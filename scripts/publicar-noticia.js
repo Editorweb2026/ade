@@ -1,0 +1,145 @@
+import Parser from "rss-parser";
+import fs from "fs";
+
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+
+// La rotación: en este orden, dando la vuelta al llegar al final.
+const FUENTES = [
+  { id: "opinion-pais", categoria: "politica", nombre: "Opinión Bolivia", url: "https://www.opinion.com.bo/rss/pais/" },
+  { id: "perfil-politica", categoria: "politica", nombre: "Perfil", url: "https://www.perfil.com/feed/politica" },
+  { id: "perfil-deportes", categoria: "deportes", nombre: "Perfil", url: "https://www.perfil.com/feed/deportes" },
+  { id: "opinion-mundo", categoria: "internacional", nombre: "Opinión Bolivia", url: "https://www.opinion.com.bo/rss/mundo/" },
+  { id: "perfil-espectaculos", categoria: "entretenimiento", nombre: "Perfil", url: "https://www.perfil.com/feed/espectaculos" },
+  { id: "opinion-policial", categoria: "policiales", nombre: "Opinión Bolivia", url: "https://www.opinion.com.bo/rss/policial/" },
+];
+
+const ESTADO_PATH = "scripts/estado.json";
+
+function leerEstado() {
+  if (!fs.existsSync(ESTADO_PATH)) return { ultimoIndice: -1, publicados: [] };
+  return JSON.parse(fs.readFileSync(ESTADO_PATH, "utf8"));
+}
+
+function guardarEstado(estado) {
+  estado.publicados = estado.publicados.slice(-300); // no dejar crecer el archivo para siempre
+  fs.writeFileSync(ESTADO_PATH, JSON.stringify(estado, null, 2));
+}
+
+function slugify(texto) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+    .slice(0, 80);
+}
+
+async function llamarGemini(prompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error("Error de Gemini: " + JSON.stringify(data));
+  return data.candidates[0].content.parts[0].text.trim();
+}
+
+async function buscarImagenWikimedia(consulta) {
+  const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+    consulta
+  )}&gsrlimit=6&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata&format=json&origin=*`;
+  const res = await fetch(url);
+  const data = await res.json();
+  const pages = data?.query?.pages;
+  if (!pages) return null;
+
+  for (const key in pages) {
+    const info = pages[key].imageinfo?.[0];
+    if (!info || !/\.(jpg|jpeg|png)$/i.test(info.url)) continue;
+    const meta = info.extmetadata || {};
+    const autor = (meta.Artist?.value || "Wikimedia Commons").replace(/<[^>]+>/g, "").trim();
+    return { url: info.url, autor: autor || "Wikimedia Commons" };
+  }
+  return null;
+}
+
+async function main() {
+  const estado = leerEstado();
+  const indice = (estado.ultimoIndice + 1) % FUENTES.length;
+  const fuente = FUENTES[indice];
+
+  console.log("Fuente elegida:", fuente.id);
+
+  const parser = new Parser();
+  const feed = await parser.parseURL(fuente.url);
+
+  const item = feed.items.find((it) => !estado.publicados.includes(it.link));
+  if (!item) {
+    console.log("No hay noticias nuevas todavía en esta fuente.");
+    estado.ultimoIndice = indice;
+    guardarEstado(estado);
+    return;
+  }
+
+  const tituloOriginal = item.title || "";
+  const textoOriginal = (item.contentSnippet || item.content || "").slice(0, 4000);
+
+  const prompt = `Sos redactor de un portal de noticias. Te paso el título y el resumen de una noticia real publicada por ${fuente.nombre}. Reescribila completamente con tus propias palabras, en español neutro, sin copiar frases textuales del original.
+
+Respondé EXACTAMENTE con este formato, sin texto extra antes ni después:
+
+TITULO: (un título propio, distinto al original, sobre el mismo hecho)
+RESUMEN: (una sola línea, máximo 30 palabras)
+CUERPO: (3 a 5 párrafos separados por saltos de línea dobles)
+
+Noticia original:
+Título: ${tituloOriginal}
+Texto: ${textoOriginal}`;
+
+  const respuesta = await llamarGemini(prompt);
+
+  const tituloMatch = respuesta.match(/TITULO:\s*(.+)/);
+  const resumenMatch = respuesta.match(/RESUMEN:\s*(.+)/);
+  const cuerpoMatch = respuesta.match(/CUERPO:\s*([\s\S]+)/);
+
+  const titulo = (tituloMatch ? tituloMatch[1] : tituloOriginal).trim();
+  const resumen = (resumenMatch ? resumenMatch[1] : "").trim();
+  const cuerpo = (cuerpoMatch ? cuerpoMatch[1] : respuesta).trim();
+
+  const imagen =
+    (await buscarImagenWikimedia(titulo)) || (await buscarImagenWikimedia(fuente.categoria));
+
+  const fecha = new Date().toISOString().slice(0, 10);
+  const slug = `${slugify(titulo)}-${Date.now().toString().slice(-5)}`;
+
+  const lineasFrontmatter = [
+    "---",
+    `title: "${titulo.replace(/"/g, '\\"')}"`,
+    `date: ${fecha}`,
+    `categoria: ${fuente.categoria}`,
+    `imagen: "${imagen ? imagen.url : ""}"`,
+  ];
+  if (imagen) {
+    lineasFrontmatter.push(`imagenCredito: "Wikimedia Commons / ${imagen.autor.replace(/"/g, "'")}"`);
+  }
+  lineasFrontmatter.push(`resumen: "${resumen.replace(/"/g, '\\"')}"`, "---", "");
+
+  const cuerpoFinal = `${cuerpo}\n\n---\n\n*Fuente: [${fuente.nombre}](${item.link})*`;
+
+  fs.mkdirSync("noticias", { recursive: true });
+  fs.writeFileSync(`noticias/${slug}.md`, lineasFrontmatter.join("\n") + cuerpoFinal + "\n");
+
+  estado.ultimoIndice = indice;
+  estado.publicados.push(item.link);
+  guardarEstado(estado);
+
+  console.log("Noticia creada:", slug);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
