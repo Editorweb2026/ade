@@ -1,9 +1,12 @@
 ---
-title: "El torneo de fútbol completó su séptima fecha: así quedaron los marcadores y la tabla de posiciones"
-date: "2026-09-01T06:48:29.612Z"
+title: "El torneo de fútbol completó su séptima fecha: así quedaron los
+  marcadores y la tabla de posiciones"
+date: 2026-09-01T06:48:29.612Z
 categoria: deportes
-imagen: ""
-resumen: "La séptima jornada del campeonato de primera división concluyó este lunes, dejando definiciones clave en la tabla y marcadores determinantes para los equipos."
+imagen: https://www.infobae.com/resizer/v2/EU7CWZKDYNH3FEKNGLFC44SIMY.jpg?auth=f71fd08af924aaf5b58e66effd618ab0557f5f39d9d05ea9342f29a93320f623&smart=true&width=992&height=650&quality=85
+resumen: La séptima jornada del campeonato de primera división concluyó este
+  lunes, dejando definiciones clave en la tabla y marcadores determinantes para
+  los equipos.
 ---
 Con la disputa de los últimos encuentros programados para este lunes, se dio por concluida la séptima jornada del Torneo Clausura de la máxima categoría del fútbol nacional. La fecha dejó marcadores significativos que comenzaron a perfilar a los principales candidatos de la temporada.
 
