@@ -1,10 +1,13 @@
 ---
-title: "Trump destaca un acuerdo histórico para supervisar gigantescas reservas de crudo venezolano"
-date: "2026-09-01T07:14:58.493Z"
+title: Trump destaca un acuerdo histórico para supervisar gigantescas reservas
+  de crudo venezolano
+date: 2026-09-01T07:14:58.493Z
 categoria: internacional
-imagen: "https://upload.wikimedia.org/wikipedia/commons/1/15/Puzzling_World%2C_New_Zealand.jpg"
-imagenCredito: "Wikimedia Commons / Yogi de at en.wikipedia"
-resumen: "Un entendimiento energético permitirá a la administración estadounidense gestionar 65 mil millones de barriles de crudo de Venezuela, superando en alcance la histórica intervención realizada en Irak."
+imagen: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Trump_Nashville_%2820%29.jpg/960px-Trump_Nashville_%2820%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+imagenCredito: Wikimedia Commons / Yogi de at en.wikipedia
+resumen: Un entendimiento energético permitirá a la administración
+  estadounidense gestionar 65 mil millones de barriles de crudo de Venezuela,
+  superando en alcance la histórica intervención realizada en Irak.
 ---
 Donald Trump valoró positivamente la concreción de un entendimiento que otorgará a Estados Unidos una supervisión directa sobre aproximadamente 65.000 millones de barriles de petróleo en territorio venezolano. Este paso representa una transformación profunda en el mapa energético hemisférico y en la tutela de los recursos del país caribeño.
 
