@@ -23,5 +23,6 @@ collections:
         multiple: true
         options: ["deportes", "politica", "internacional", "entretenimiento", "policiales"]
       - { label: "Imagen", name: "imagen", widget: "image" }
+      - { label: "Crédito de la imagen (opcional)", name: "imagenCredito", widget: "string", required: false }
       - { label: "Resumen", name: "resumen", widget: "text" }
       - { label: "Cuerpo de la noticia", name: "body", widget: "markdown" }
