@@ -349,7 +349,13 @@ nav a:hover { color: #ff2d2d; }
   object-fit: cover;
   display: block;
   border: 1px solid var(--linea);
-  margin-bottom: 14px;
+  margin-bottom: 4px;
+}
+
+.articulo__credito {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 18px;
 }
 
 .articulo__contenido {
