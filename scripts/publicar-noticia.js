@@ -17,7 +17,14 @@ const ESTADO_PATH = "scripts/estado.json";
 
 function leerEstado() {
   if (!fs.existsSync(ESTADO_PATH)) return { ultimoIndice: -1, publicados: [] };
-  return JSON.parse(fs.readFileSync(ESTADO_PATH, "utf8"));
+  try {
+    const contenido = fs.readFileSync(ESTADO_PATH, "utf8").trim();
+    if (!contenido) return { ultimoIndice: -1, publicados: [] };
+    return JSON.parse(contenido);
+  } catch (err) {
+    console.log("No se pudo leer scripts/estado.json, empiezo de cero:", err.message);
+    return { ultimoIndice: -1, publicados: [] };
+  }
 }
 
 function guardarEstado(estado) {
