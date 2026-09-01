@@ -1,9 +1,12 @@
 ---
-title: "Rodrigo Paz evita pronunciarse sobre la grabación presentada por el vicepresidente y remite el caso al ámbito judicial"
+title: Rodrigo Paz evita pronunciarse sobre la grabación presentada por el
+  vicepresidente y remite el caso al ámbito judicial
 date: 2026-09-01
 categoria: politica
-imagen: ""
-resumen: "El jefe de Estado desestimó las recientes filtraciones difundidas por el segundo mandatario y aseguró que corresponderá a los tribunales examinar el contenido de la grabación."
+imagen: https://www.opinion.com.bo/asset/thumbnail,992,558,center,center/media/opinion/images/2026/08/28/2026082808340982544.jpg
+resumen: El jefe de Estado desestimó las recientes filtraciones difundidas por
+  el segundo mandatario y aseguró que corresponderá a los tribunales examinar el
+  contenido de la grabación.
 ---
 El mandatario Rodrigo Paz se pronunció públicamente sobre la reciente controversia generada por un material sonoro sacado a la luz por el segundo al mando del Ejecutivo, Edmand Lara. Frente a los medios, el jefe de Estado restó importancia al impacto de dicha filtración y afirmó que no suele prestar atención a divulgaciones de esa naturaleza.
 
