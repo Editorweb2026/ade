@@ -136,9 +136,8 @@ Texto: ${textoOriginal}`;
 
   let imagen = null;
   if (palabrasImagen) imagen = await buscarImagen(palabrasImagen, true);
-  if (!imagen && palabrasImagen) imagen = await buscarImagen(palabrasImagen, false);
-  if (!imagen) imagen = await buscarImagen(categoriaEnIngles[fuente.categoria] || fuente.categoria, false);
-  if (!imagen) imagen = await buscarImagen("news", false);
+  if (!imagen) imagen = await buscarImagen(categoriaEnIngles[fuente.categoria] || fuente.categoria, true);
+  if (!imagen) imagen = await buscarImagen("news", true);
 
   console.log("Palabras usadas para la foto:", palabrasImagen || "(respaldo)");
   console.log("Imagen encontrada:", imagen ? imagen.url : "NINGUNA");
