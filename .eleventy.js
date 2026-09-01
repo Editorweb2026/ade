@@ -1,4 +1,9 @@
 module.exports = function (eleventyConfig) {
+  // ORDEN DE LAS CATEGORÍAS: para cambiar el orden en que aparecen (menú, /noticias/, /categorias/),
+  // simplemente reordená estas palabras. Una categoría que no esté en esta lista aparece al final,
+  // ordenada alfabéticamente.
+  const ORDEN_CATEGORIAS = ["deportes", "internacional", "politica", "policiales", "entretenimiento"];
+
   // Copia tal cual las carpetas de estilos e imágenes al sitio final
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("img");
@@ -60,13 +65,20 @@ module.exports = function (eleventyConfig) {
     return agruparPorCategoria(collectionApi.getFilteredByGlob("noticias/*.md"));
   });
 
-  // Lo mismo, pero como lista [{ nombre, noticias }], para recorrer en orden
-  // y para generar una página por categoría automáticamente (pagination).
+  // Lo mismo, pero como lista [{ nombre, noticias }], en el orden de ORDEN_CATEGORIAS
+  // (las que no estén en esa lista van al final, alfabéticamente).
   eleventyConfig.addCollection("categoriasLista", function (collectionApi) {
     const agrupadas = agruparPorCategoria(collectionApi.getFilteredByGlob("noticias/*.md"));
-    return Object.keys(agrupadas)
-      .sort()
-      .map((nombre) => ({ nombre, noticias: agrupadas[nombre] }));
+    const nombres = Object.keys(agrupadas);
+    nombres.sort((a, b) => {
+      const posA = ORDEN_CATEGORIAS.indexOf(a);
+      const posB = ORDEN_CATEGORIAS.indexOf(b);
+      if (posA === -1 && posB === -1) return a.localeCompare(b);
+      if (posA === -1) return 1;
+      if (posB === -1) return -1;
+      return posA - posB;
+    });
+    return nombres.map((nombre) => ({ nombre, noticias: agrupadas[nombre] }));
   });
 
   return {
