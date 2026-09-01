@@ -60,6 +60,12 @@ async function buscarImagenWikimedia(consulta) {
   )}&gsrlimit=6&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata&format=json&origin=*`;
   const res = await fetch(url);
   const data = await res.json();
+
+  if (data.error) {
+    console.log(`Error de la API de Wikimedia para "${consulta}":`, JSON.stringify(data.error));
+    return null;
+  }
+
   const pages = data?.query?.pages;
   if (!pages) {
     console.log(`Sin resultados en Wikimedia para: "${consulta}"`);
