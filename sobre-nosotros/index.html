@@ -183,7 +183,18 @@ body {
 
 <nav>
         <a href="https://www.canalrtv.com/">Inicio</a>
+        <a href="/noticias/">Noticias</a>
         <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+        <div class="dropdown">
+          <a href="/categorias/">Categorías ▾</a>
+          <div class="dropdown-content">
+            {% for cat in collections.categoriasLista %}
+              <a href="/categorias/{{ cat.nombre }}/">{{ cat.nombre }}</a>
+            {% endfor %}
+          </div>
+        </div>
+
         <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
         <a href="https://www.canalrtv.com/contacto/">Contacto</a>
         <a href="https://www.canalrtv.com/programacion">Programación</a>
@@ -195,8 +206,18 @@ body {
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu__cerrar" onclick="toggleMenu()">✕</div>
       <a href="https://www.canalrtv.com/">Inicio</a>
+      <a href="/noticias/">Noticias</a>
       <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+      <a href="#" onclick="toggleSubmenu(event, 'mobileSubmenuCategorias')">Categorías ▾</a>
+      <div class="mobile-submenu" id="mobileSubmenuCategorias">
+        {% for cat in collections.categoriasLista %}
+          <a href="/categorias/{{ cat.nombre }}/">{{ cat.nombre }}</a>
+        {% endfor %}
+      </div>
+
       <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
       <a href="https://www.canalrtv.com/contacto/">Contacto</a>
       <a href="https://www.canalrtv.com/programacion">Programación</a>
