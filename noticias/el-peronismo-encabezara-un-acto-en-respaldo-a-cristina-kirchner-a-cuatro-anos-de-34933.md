@@ -1,9 +1,12 @@
 ---
-title: "El peronismo encabezará un acto en respaldo a Cristina Kirchner a cuatro años del intento de magnicidio"
-date: "2026-09-01T06:40:34.933Z"
+title: El peronismo encabezará un acto en respaldo a Cristina Kirchner a cuatro
+  años del intento de magnicidio
+date: 2026-09-01T06:40:34.933Z
 categoria: politica
-imagen: ""
-resumen: "Simpatizantes y dirigentes del peronismo se concentrarán frente a la residencia de la exvicepresidenta en un nuevo aniversario del ataque en su contra."
+imagen: https://www.lanacion.com.ar/politica/series-libros-y-visitas-que-dicen-los-informes-de-los-especialistas-que-visitan-a-cristina-kirchner-nid30082026/
+resumen: Simpatizantes y dirigentes del peronismo se concentrarán frente a la
+  residencia de la exvicepresidenta en un nuevo aniversario del ataque en su
+  contra.
 ---
 Diversas agrupaciones pertenecientes al peronismo llevarán a cabo una jornada de movilización este martes a partir de las 17 horas. La cita tendrá lugar ante el inmueble ubicado en la calle San José al 1111, sitio donde la exvicepresidenta Cristina Kirchner permanece bajo régimen de arresto domiciliario, con motivo de conmemorarse cuatro años del ataque que atentó contra su vida.
 
