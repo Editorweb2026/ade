@@ -140,7 +140,7 @@ Respondé EXACTAMENTE con este formato, sin texto extra antes ni después:
 
 TITULO: (un título propio, distinto al original, sobre el mismo hecho)
 RESUMEN: (una sola línea, máximo 30 palabras)
-PALABRAS_IMAGEN: (2 a 4 palabras clave en inglés, simples, para buscar una foto relacionada en un banco de imágenes, ej: bolivia president press conference)
+PALABRAS_IMAGEN: el nombre propio más importante de la noticia (una persona, un país, o una institución conocida), tal como se lo encontraría en Wikimedia Commons. Preferí siempre un nombre propio reconocible antes que una descripción genérica. Ejemplos: "Donald Trump", "Javier Milei", "Evo Morales", "Cristina Kirchner", "Bolivia flag", "United Nations". Si de verdad no hay ninguna persona o lugar identificable en la noticia, usá 2-3 palabras genéricas en inglés en su lugar.
 CUERPO: (3 a 5 párrafos separados por saltos de línea dobles)
 
 Noticia original:
