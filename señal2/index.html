@@ -295,7 +295,18 @@ h1 {
 
 <nav>
         <a href="https://www.canalrtv.com/">Inicio</a>
+        <a href="/noticias/">Noticias</a>
         <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+        <div class="dropdown">
+          <a href="/categorias/">Categorías ▾</a>
+          <div class="dropdown-content">
+            {% for cat in collections.categoriasLista %}
+              <a href="/categorias/{{ cat.nombre }}/">{{ cat.nombre }}</a>
+            {% endfor %}
+          </div>
+        </div>
+
         <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
         <a href="https://www.canalrtv.com/contacto/">Contacto</a>
         <a href="https://www.canalrtv.com/programacion">Programación</a>
@@ -307,8 +318,18 @@ h1 {
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu__cerrar" onclick="toggleMenu()">✕</div>
       <a href="https://www.canalrtv.com/">Inicio</a>
+      <a href="/noticias/">Noticias</a>
       <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+      <a href="#" onclick="toggleSubmenu(event, 'mobileSubmenuCategorias')">Categorías ▾</a>
+      <div class="mobile-submenu" id="mobileSubmenuCategorias">
+        {% for cat in collections.categoriasLista %}
+          <a href="/categorias/{{ cat.nombre }}/">{{ cat.nombre }}</a>
+        {% endfor %}
+      </div>
+
       <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
       <a href="https://www.canalrtv.com/contacto/">Contacto</a>
       <a href="https://www.canalrtv.com/programacion">Programación</a>
@@ -375,7 +396,7 @@ if (isAndroid) {
   document.body.classList.add('android');
 }
 
-const enableGeoBlock = false;
+const enableGeoBlock = true;
 
 if (enableGeoBlock) {
   fetch('https://ipapi.co/json/')
@@ -389,7 +410,7 @@ if (enableGeoBlock) {
 }
 
 const streamURL = "https://hiveatick.casadenoval.uk/main/secure/1e6fb38107e2960ae891bdfeb7363b914d3a283fd0e310513c23b2ed20ffb034/1785399204/telemundo-usa.m3u8";
-const posterURL = "/img/MIRA-EN-VIVO.webp";
+const posterURL = "/img/señal2.jpg";
 
 // =======================
 // JW PLAYER SETUP
