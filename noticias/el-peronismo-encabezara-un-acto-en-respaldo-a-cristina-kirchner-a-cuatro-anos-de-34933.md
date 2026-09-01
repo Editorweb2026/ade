@@ -3,7 +3,7 @@ title: El peronismo encabezará un acto en respaldo a Cristina Kirchner a cuatro
   años del intento de magnicidio
 date: 2026-09-01T06:40:34.933Z
 categoria: politica
-imagen: https://www.lanacion.com.ar/politica/series-libros-y-visitas-que-dicen-los-informes-de-los-especialistas-que-visitan-a-cristina-kirchner-nid30082026/
+imagen: https://www.lanacion.com.ar/resizer/v2/cristina-kirchner-en-el-balcon-de-su-departamento-JIF654ZIBBBING43ASQOEUAK6Y.jpg?auth=ac80af153b9dd9e0395620d8ffe4df43f1584e8bbad0b914fa5c5393f78eb955&width=1200&height=800&quality=70&smart=true
 resumen: Simpatizantes y dirigentes del peronismo se concentrarán frente a la
   residencia de la exvicepresidenta en un nuevo aniversario del ataque en su
   contra.
