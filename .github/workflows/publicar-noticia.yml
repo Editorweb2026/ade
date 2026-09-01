@@ -1,0 +1,49 @@
+name: Publicar noticia automática
+
+on:
+  schedule:
+    # Horarios en UTC (Bolivia es UTC-4). Van de 06:00 a 00:00 hora Bolivia, cada 90 min.
+    - cron: "0 10 * * *"   # 06:00
+    - cron: "30 11 * * *"  # 07:30
+    - cron: "0 13 * * *"   # 09:00
+    - cron: "30 14 * * *"  # 10:30
+    - cron: "0 16 * * *"   # 12:00
+    - cron: "30 17 * * *"  # 13:30
+    - cron: "0 19 * * *"   # 15:00
+    - cron: "30 20 * * *"  # 16:30
+    - cron: "0 22 * * *"   # 18:00
+    - cron: "30 23 * * *"  # 19:30
+    - cron: "0 1 * * *"    # 21:00
+    - cron: "30 2 * * *"   # 22:30
+    - cron: "0 4 * * *"    # 00:00
+  workflow_dispatch: {}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias
+        run: npm install rss-parser
+
+      - name: Generar noticia con IA
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/publicar-noticia.js
+
+      - name: Subir la noticia nueva al repositorio
+        run: |
+          git config user.name "Publicador automático"
+          git config user.email "actions@github.com"
+          git add noticias scripts/estado.json
+          git diff --staged --quiet || git commit -m "Nueva noticia automática"
+          git push
