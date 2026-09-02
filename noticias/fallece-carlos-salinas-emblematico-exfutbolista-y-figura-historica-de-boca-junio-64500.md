@@ -1,10 +1,13 @@
 ---
-title: "Fallece Carlos Salinas, emblemático exfutbolista y figura histórica de Boca Juniors"
-date: "2026-09-02T01:14:24.499Z"
+title: Fallece Carlos Salinas, emblemático exfutbolista y figura histórica de
+  Boca Juniors
+date: 2026-09-02T01:14:24.499Z
 categoria: deportes
-imagen: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Kit_left_arm_Boca_Juniors_2018-19_Uniforme_Titular.png"
-imagenCredito: "Wikimedia Commons / BocaJuniors00"
-resumen: "El exdeportista argentino falleció a los 70 años, recordado por sus conquistas con el club xeneize y su anotación decisiva en la Copa Intercontinental jugada en Alemania."
+imagen: /img/images-8-.jfif
+imagenCredito: Wikimedia Commons / BocaJuniors00
+resumen: El exdeportista argentino falleció a los 70 años, recordado por sus
+  conquistas con el club xeneize y su anotación decisiva en la Copa
+  Intercontinental jugada en Alemania.
 ---
 El balompié argentino se encuentra de luto tras confirmarse el fallecimiento de Carlos Salinas a los 70 años. Conocido popularmente como "El Loco", el exfutbolista dejó una profunda marca en la disciplina tras una destacada trayectoria en las canchas durante la década de 1970.
 
