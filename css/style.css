@@ -375,6 +375,9 @@ nav a:hover { color: #ff2d2d; }
   margin-top: 24px;
   font-size: 17px;
   line-height: 1.7;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .articulo__contenido p { margin: 0 0 18px; }
