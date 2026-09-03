@@ -131,10 +131,11 @@ async function main() {
     return;
   }
 
-  const tituloOriginal = item.title || "";
-  const textoOriginal = (item.contentSnippet || item.content || "").slice(0, 4000);
+  try {
+    const tituloOriginal = item.title || "";
+    const textoOriginal = (item.contentSnippet || item.content || "").slice(0, 4000);
 
-  const prompt = `Sos redactor de un portal de noticias. Te paso el título y el resumen de una noticia real publicada por ${fuente.nombre}. Reescribila completamente con tus propias palabras, en español neutro, sin copiar frases textuales del original.
+    const prompt = `Sos redactor de un portal de noticias. Te paso el título y el resumen de una noticia real publicada por ${fuente.nombre}. Reescribila completamente con tus propias palabras, en español neutro, sin copiar frases textuales del original.
 
 Respondé EXACTAMENTE con este formato, sin texto extra antes ni después:
 
@@ -147,62 +148,66 @@ Noticia original:
 Título: ${tituloOriginal}
 Texto: ${textoOriginal}`;
 
-  const respuesta = await llamarGemini(prompt);
+    const respuesta = await llamarGemini(prompt);
 
-  const tituloMatch = respuesta.match(/TITULO:\s*(.+)/);
-  const resumenMatch = respuesta.match(/RESUMEN:\s*(.+)/);
-  const palabrasImagenMatch = respuesta.match(/PALABRAS_IMAGEN:\s*(.+)/);
-  const cuerpoMatch = respuesta.match(/CUERPO:\s*([\s\S]+)/);
+    const tituloMatch = respuesta.match(/TITULO:\s*(.+)/);
+    const resumenMatch = respuesta.match(/RESUMEN:\s*(.+)/);
+    const palabrasImagenMatch = respuesta.match(/PALABRAS_IMAGEN:\s*(.+)/);
+    const cuerpoMatch = respuesta.match(/CUERPO:\s*([\s\S]+)/);
 
-  const titulo = (tituloMatch ? tituloMatch[1] : tituloOriginal).trim();
-  const resumen = (resumenMatch ? resumenMatch[1] : "").trim();
-  const palabrasImagen = (palabrasImagenMatch ? palabrasImagenMatch[1] : "").trim();
-  const cuerpo = (cuerpoMatch ? cuerpoMatch[1] : respuesta).trim();
+    const titulo = (tituloMatch ? tituloMatch[1] : tituloOriginal).trim();
+    const resumen = (resumenMatch ? resumenMatch[1] : "").trim();
+    const palabrasImagen = (palabrasImagenMatch ? palabrasImagenMatch[1] : "").trim();
+    const cuerpo = (cuerpoMatch ? cuerpoMatch[1] : respuesta).trim();
 
-  const categoriaEnIngles = {
-    deportes: "sports",
-    politica: "politics",
-    internacional: "world news",
-    entretenimiento: "entertainment",
-    policiales: "police",
-  };
+    const categoriaEnIngles = {
+      deportes: "sports",
+      politica: "politics",
+      internacional: "world news",
+      entretenimiento: "entertainment",
+      policiales: "police",
+    };
 
-  let imagen = null;
-  if (palabrasImagen) imagen = await buscarImagen(palabrasImagen, true);
-  if (!imagen) imagen = await buscarImagen(categoriaEnIngles[fuente.categoria] || fuente.categoria, true);
-  if (!imagen) imagen = await buscarImagen("news", true);
+    let imagen = null;
+    if (palabrasImagen) imagen = await buscarImagen(palabrasImagen, true);
+    if (!imagen) imagen = await buscarImagen(categoriaEnIngles[fuente.categoria] || fuente.categoria, true);
+    if (!imagen) imagen = await buscarImagen("news", true);
 
-  console.log("Palabras usadas para la foto:", palabrasImagen || "(respaldo)");
-  console.log("Imagen encontrada:", imagen ? imagen.url : "NINGUNA");
+    console.log("Palabras usadas para la foto:", palabrasImagen || "(respaldo)");
+    console.log("Imagen encontrada:", imagen ? imagen.url : "NINGUNA");
 
-  const fecha = new Date().toISOString();
-  const slug = `${slugify(titulo)}-${Date.now().toString().slice(-5)}`;
+    const fecha = new Date().toISOString();
+    const slug = `${slugify(titulo)}-${Date.now().toString().slice(-5)}`;
 
-  const lineasFrontmatter = [
-    "---",
-    `title: "${titulo.replace(/"/g, '\\"')}"`,
-    `date: "${fecha}"`,
-    `categoria: ${fuente.categoria}`,
-    `imagen: "${imagen ? imagen.url : ""}"`,
-  ];
-  if (imagen) {
-    lineasFrontmatter.push(`imagenCredito: "Wikimedia Commons / ${imagen.autor.replace(/"/g, "'")}"`);
+    const lineasFrontmatter = [
+      "---",
+      `title: "${titulo.replace(/"/g, '\\"')}"`,
+      `date: "${fecha}"`,
+      `categoria: ${fuente.categoria}`,
+      `imagen: "${imagen ? imagen.url : ""}"`,
+    ];
+    if (imagen) {
+      lineasFrontmatter.push(`imagenCredito: "Wikimedia Commons / ${imagen.autor.replace(/"/g, "'")}"`);
+    }
+    lineasFrontmatter.push(`resumen: "${resumen.replace(/"/g, '\\"')}"`, "---", "");
+
+    const cuerpoFinal = `${cuerpo}\n\n---\n\n*Fuente: [${fuente.nombre}](${item.link})*`;
+
+    fs.mkdirSync("noticias", { recursive: true });
+    fs.writeFileSync(`noticias/${slug}.md`, lineasFrontmatter.join("\n") + cuerpoFinal + "\n");
+
+    estado.publicados.push(item.link);
+    console.log("Noticia creada:", slug);
+  } catch (err) {
+    console.log("No se pudo generar la noticia esta vez (se prueba con otra fuente en la próxima corrida):", err.message);
   }
-  lineasFrontmatter.push(`resumen: "${resumen.replace(/"/g, '\\"')}"`, "---", "");
 
-  const cuerpoFinal = `${cuerpo}\n\n---\n\n*Fuente: [${fuente.nombre}](${item.link})*`;
-
-  fs.mkdirSync("noticias", { recursive: true });
-  fs.writeFileSync(`noticias/${slug}.md`, lineasFrontmatter.join("\n") + cuerpoFinal + "\n");
-
+  // Esto se guarda siempre, haya salido bien o mal, para que la próxima corrida
+  // avance a la fuente siguiente en vez de quedarse trabada repitiendo la misma.
   estado.ultimoIndice = indice;
-  estado.publicados.push(item.link);
   guardarEstado(estado);
-
-  console.log("Noticia creada:", slug);
 }
 
 main().catch((err) => {
-  console.error(err);
-  process.exit(1);
+  console.error("Error inesperado:", err);
 });
