@@ -74,6 +74,49 @@ async function llamarGemini(prompt, intento = 1) {
   return data.candidates[0].content.parts[0].text.trim();
 }
 
+async function generarImagenIA(promptImagen) {
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${GEMINI_API_KEY}`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{
+          parts: [{
+            text: `Editorial news illustration, tasteful and neutral, no real recognizable people's faces, no text or watermarks in the image: ${promptImagen}`,
+          }],
+        }],
+        generationConfig: { responseModalities: ["IMAGE"] },
+      }),
+    });
+    const texto = await res.text();
+    let data;
+    try {
+      data = JSON.parse(texto);
+    } catch {
+      console.log("Gemini (imagen) devolvió algo raro, no JSON.");
+      return null;
+    }
+    if (!res.ok) {
+      console.log("Error generando imagen con IA:", JSON.stringify(data));
+      return null;
+    }
+    const partes = data?.candidates?.[0]?.content?.parts || [];
+    const parteImagen = partes.find((p) => p.inlineData);
+    if (!parteImagen) {
+      console.log("Gemini no devolvió ninguna imagen (puede haberla rechazado por el tema).");
+      return null;
+    }
+    return {
+      base64: parteImagen.inlineData.data,
+      mime: parteImagen.inlineData.mimeType || "image/png",
+    };
+  } catch (err) {
+    console.log("Fallo generando la imagen con IA:", err.message);
+    return null;
+  }
+}
+
 async function buscarImagen(consulta, soloWikimedia = true) {
   try {
     const params = new URLSearchParams({
@@ -141,7 +184,8 @@ Respondé EXACTAMENTE con este formato, sin texto extra antes ni después:
 
 TITULO: (un título propio, distinto al original, sobre el mismo hecho)
 RESUMEN: (una sola línea, máximo 30 palabras)
-PALABRAS_IMAGEN: el nombre propio más importante de la noticia (una persona, un país, o una institución conocida), tal como se lo encontraría en Wikimedia Commons. Preferí siempre un nombre propio reconocible antes que una descripción genérica. Ejemplos: "Donald Trump", "Javier Milei", "Evo Morales", "Cristina Kirchner", "Bolivia flag", "United Nations". Si de verdad no hay ninguna persona o lugar identificable en la noticia, usá 2-3 palabras genéricas en inglés en su lugar.
+PALABRAS_IMAGEN: 2-3 palabras clave en inglés sobre el tema general (para un respaldo de búsqueda, ej: "soccer stadium")
+PROMPT_IMAGEN: una descripción en inglés, de una sola línea, para generar una ilustración editorial relacionada al tema de la noticia. Nunca describas la cara ni el cuerpo de una persona real específica ni uses su nombre en esta descripción — describí el lugar, el objeto, o la escena en general (ej: para una noticia sobre un jugador lesionado: "a soccer player's leg injury on the field, dramatic stadium lighting, editorial illustration style" en vez de nombrarlo).
 CUERPO: (3 a 5 párrafos separados por saltos de línea dobles)
 
 Noticia original:
@@ -153,11 +197,13 @@ Texto: ${textoOriginal}`;
     const tituloMatch = respuesta.match(/TITULO:\s*(.+)/);
     const resumenMatch = respuesta.match(/RESUMEN:\s*(.+)/);
     const palabrasImagenMatch = respuesta.match(/PALABRAS_IMAGEN:\s*(.+)/);
+    const promptImagenMatch = respuesta.match(/PROMPT_IMAGEN:\s*(.+)/);
     const cuerpoMatch = respuesta.match(/CUERPO:\s*([\s\S]+)/);
 
     const titulo = (tituloMatch ? tituloMatch[1] : tituloOriginal).trim();
     const resumen = (resumenMatch ? resumenMatch[1] : "").trim();
     const palabrasImagen = (palabrasImagenMatch ? palabrasImagenMatch[1] : "").trim();
+    const promptImagen = (promptImagenMatch ? promptImagenMatch[1] : "").trim();
     const cuerpo = (cuerpoMatch ? cuerpoMatch[1] : respuesta).trim();
 
     const categoriaEnIngles = {
@@ -168,26 +214,42 @@ Texto: ${textoOriginal}`;
       policiales: "police",
     };
 
-    let imagen = null;
-    if (palabrasImagen) imagen = await buscarImagen(palabrasImagen, true);
-    if (!imagen) imagen = await buscarImagen(categoriaEnIngles[fuente.categoria] || fuente.categoria, true);
-    if (!imagen) imagen = await buscarImagen("news", true);
-
-    console.log("Palabras usadas para la foto:", palabrasImagen || "(respaldo)");
-    console.log("Imagen encontrada:", imagen ? imagen.url : "NINGUNA");
-
     const fecha = new Date().toISOString();
     const slug = `${slugify(titulo)}-${Date.now().toString().slice(-5)}`;
+
+    let rutaImagen = "";
+    let creditoImagen = "";
+
+    const imagenIA = promptImagen ? await generarImagenIA(promptImagen) : null;
+    if (imagenIA) {
+      const ext = imagenIA.mime.includes("png") ? "png" : "jpg";
+      fs.mkdirSync("img/ia", { recursive: true });
+      rutaImagen = `/img/ia/${slug}.${ext}`;
+      fs.writeFileSync(`img/ia/${slug}.${ext}`, Buffer.from(imagenIA.base64, "base64"));
+      creditoImagen = "Imagen creada con IA";
+      console.log("Imagen generada con IA:", rutaImagen);
+    } else {
+      console.log("La IA no generó imagen, busco un respaldo en Wikimedia...");
+      let imagen = null;
+      if (palabrasImagen) imagen = await buscarImagen(palabrasImagen, true);
+      if (!imagen) imagen = await buscarImagen(categoriaEnIngles[fuente.categoria] || fuente.categoria, true);
+      if (!imagen) imagen = await buscarImagen("news", true);
+      if (imagen) {
+        rutaImagen = imagen.url;
+        creditoImagen = `Wikimedia Commons / ${imagen.autor}`;
+      }
+      console.log("Imagen de respaldo:", rutaImagen || "NINGUNA");
+    }
 
     const lineasFrontmatter = [
       "---",
       `title: "${titulo.replace(/"/g, '\\"')}"`,
       `date: "${fecha}"`,
       `categoria: ${fuente.categoria}`,
-      `imagen: "${imagen ? imagen.url : ""}"`,
+      `imagen: "${rutaImagen}"`,
     ];
-    if (imagen) {
-      lineasFrontmatter.push(`imagenCredito: "Wikimedia Commons / ${imagen.autor.replace(/"/g, "'")}"`);
+    if (creditoImagen) {
+      lineasFrontmatter.push(`imagenCredito: "${creditoImagen.replace(/"/g, "'")}"`);
     }
     lineasFrontmatter.push(`resumen: "${resumen.replace(/"/g, '\\"')}"`, "---", "");
 
