@@ -7,7 +7,9 @@ layout: base.njk
       <span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>
     {% endfor %}
     <h1 class="articulo__titulo">{{ title }}</h1>
-    <img class="articulo__imagen" src="{{ imagen }}" alt="{{ title }}">
+    {% if imagen %}
+      <img class="articulo__imagen" src="{{ imagen | miniatura(1280) }}" alt="{{ title }}" fetchpriority="high" decoding="async">
+    {% endif %}
     {% if imagenCredito %}
       <p class="articulo__credito">{{ imagenCredito }}</p>
     {% endif %}
