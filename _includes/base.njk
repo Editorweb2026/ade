@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/img/rtvlog.png?v=2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5786465331307105" crossorigin="anonymous"></script>
-  <title>{{ title }} · La Central</title>
+  <title>{{ title }} · CANAL RTV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=15">
+  <link rel="stylesheet" href="/css/style.css?v=16">
 </head>
 <body>
 
@@ -61,14 +61,14 @@
     </div>
   </header>
 
-  <div class="ticker" aria-label="Últimos titulares">
-    <div class="ticker__track">
-      {% for noticia in collections.noticias %}
-        <a class="ticker__item" href="{{ noticia.url }}">{{ noticia.data.title }}</a>
-      {% endfor %}
-      {% for noticia in collections.noticias %}
-        <a class="ticker__item" href="{{ noticia.url }}" aria-hidden="true">{{ noticia.data.title }}</a>
-      {% endfor %}
+  <div class="ticker" id="ticker">
+    <div class="ticker__slide ticker__slide--activa">
+      <span class="ticker__etiqueta">Clima</span>
+      <span class="ticker__items" id="tickerClima">Cargando clima…</span>
+    </div>
+    <div class="ticker__slide">
+      <span class="ticker__etiqueta">Dólar</span>
+      <span class="ticker__items" id="tickerDolar">Cargando cotizaciones…</span>
     </div>
   </div>
 
@@ -84,6 +84,91 @@
       event.preventDefault();
       document.getElementById(id).classList.toggle("active");
     }
+  </script>
+
+  <script>
+    // Franja azul: alterna cada 5 segundos entre clima y dólar, con datos reales de /api/ticker
+    (function () {
+      var CLAVE = "rtv_ticker_v1";
+      var DURACION = 10 * 60 * 1000;
+
+      function crear(tag, clase, texto) {
+        var el = document.createElement(tag);
+        if (clase) el.className = clase;
+        if (texto) el.textContent = texto;
+        return el;
+      }
+
+      function num(n, dec) {
+        return Number(n).toLocaleString("es-BO", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function pintarClima(lista) {
+        var cont = document.getElementById("tickerClima");
+        cont.textContent = "";
+        if (!lista || !lista.length) { cont.textContent = "Clima no disponible por ahora"; return; }
+        lista.forEach(function (c) {
+          var item = crear("span", "ticker__item");
+          item.appendChild(document.createTextNode(c.icono + " " + c.nombre + " "));
+          item.appendChild(crear("strong", "", Math.round(c.temp) + "°C"));
+          cont.appendChild(item);
+        });
+        cont.appendChild(crear("span", "ticker__fuente", "Fuente: MET Norway"));
+      }
+
+      function par(nombre, d, dec, simbolo) {
+        var item = crear("span", "ticker__item");
+        item.appendChild(document.createTextNode(nombre + ": "));
+        if (Math.abs(d.compra - d.venta) < 0.005) {
+          item.appendChild(crear("strong", "", simbolo + num(d.venta, dec)));
+        } else {
+          item.appendChild(document.createTextNode("compra "));
+          item.appendChild(crear("strong", "", simbolo + num(d.compra, dec)));
+          item.appendChild(document.createTextNode(" · venta "));
+          item.appendChild(crear("strong", "", simbolo + num(d.venta, dec)));
+        }
+        return item;
+      }
+
+      function pintarDolar(d) {
+        var cont = document.getElementById("tickerDolar");
+        cont.textContent = "";
+        if (!d || (!d.bolivia && !d.argentina && !d.chile)) { cont.textContent = "Cotizaciones no disponibles por ahora"; return; }
+        if (d.bolivia) cont.appendChild(par("Bolivia (oficial)", d.bolivia, 2, "Bs "));
+        if (d.argentina) cont.appendChild(par("Argentina (oficial)", d.argentina, 0, "$"));
+        if (d.chile) cont.appendChild(par("Chile", d.chile, 0, "$"));
+        cont.appendChild(crear("span", "ticker__fuente", "Fuente: BCB y fuentes públicas"));
+      }
+
+      function pintar(datos) {
+        pintarClima(datos && datos.clima);
+        pintarDolar(datos && datos.dolar);
+      }
+
+      try {
+        var guardado = JSON.parse(localStorage.getItem(CLAVE) || "null");
+        if (guardado && Date.now() - guardado.cuando < DURACION) pintar(guardado.datos);
+        else throw new Error("sin caché");
+      } catch (e) {
+        fetch("/api/ticker")
+          .then(function (r) { return r.json(); })
+          .then(function (datos) {
+            pintar(datos);
+            try { localStorage.setItem(CLAVE, JSON.stringify({ cuando: Date.now(), datos: datos })); } catch (e2) {}
+          })
+          .catch(function () { pintar(null); });
+      }
+
+      var slides = document.querySelectorAll("#ticker .ticker__slide");
+      var actual = 0;
+      if (slides.length > 1) {
+        setInterval(function () {
+          slides[actual].classList.remove("ticker__slide--activa");
+          actual = (actual + 1) % slides.length;
+          slides[actual].classList.add("ticker__slide--activa");
+        }, 5000);
+      }
+    })();
   </script>
 
 </body>
