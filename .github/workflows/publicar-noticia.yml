@@ -33,7 +33,7 @@ jobs:
           node-version: 20
 
       - name: Instalar dependencias
-        run: npm install rss-parser --no-save
+        run: npm install rss-parser sharp --no-save
 
       - name: Generar noticia con IA
         env:
