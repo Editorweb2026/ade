@@ -29,6 +29,7 @@ function leerEstado() {
 
 function guardarEstado(estado) {
   estado.publicados = estado.publicados.slice(-300); // no dejar crecer el archivo para siempre
+  estado.imagenesUsadas = (estado.imagenesUsadas || []).slice(-300);
   fs.writeFileSync(ESTADO_PATH, JSON.stringify(estado, null, 2));
 }
 
@@ -74,59 +75,96 @@ async function llamarGemini(prompt, intento = 1) {
   return data.candidates[0].content.parts[0].text.trim();
 }
 
+const MODELOS_IMAGEN = ["gemini-2.5-flash-image", "gemini-3.1-flash-image-preview"];
+
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Genera una imagen con IA. Devuelve { base64, mime, modelo } o null (y deja escrito el motivo en el registro).
 async function generarImagenIA(promptImagen) {
+  const texto = `Editorial news illustration, tasteful and neutral, no real recognizable people's faces, no text or watermarks in the image: ${promptImagen}`;
+
+  for (const modelo of MODELOS_IMAGEN) {
+    for (let intento = 1; intento <= 2; intento++) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${GEMINI_API_KEY}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: texto }] }],
+            generationConfig: { responseModalities: ["IMAGE"] },
+          }),
+        });
+        const crudo = await res.text();
+        let data;
+        try {
+          data = JSON.parse(crudo);
+        } catch {
+          console.log(`IMAGEN IA (${modelo}): la respuesta no era JSON (status ${res.status}).`);
+          break;
+        }
+
+        if (!res.ok) {
+          const msg = (data?.error?.message || crudo).slice(0, 300);
+          console.log(`IMAGEN IA (${modelo}): ERROR ${res.status} - ${msg}`);
+          if ((res.status === 429 || res.status === 403) ) {
+            console.log("IMAGEN IA: esto suele significar que la cuenta/clave de Gemini no tiene habilitada la generación de imágenes (o se acabó la cuota). Revisá el plan en Google AI Studio.");
+          }
+          if ((res.status === 500 || res.status === 503) && intento < 2) {
+            await esperar(10000);
+            continue;
+          }
+          break; // probar con el siguiente modelo
+        }
+
+        const partes = data?.candidates?.[0]?.content?.parts || [];
+        const parte = partes.find((p) => p.inlineData || p.inline_data);
+        if (!parte) {
+          const motivo =
+            data?.candidates?.[0]?.finishReason || data?.promptFeedback?.blockReason || "la respuesta no trajo imagen";
+          console.log(`IMAGEN IA (${modelo}): no devolvió imagen (${motivo}).`);
+          break;
+        }
+        const d = parte.inlineData || parte.inline_data;
+        console.log(`IMAGEN IA (${modelo}): OK`);
+        return { base64: d.data, mime: d.mimeType || d.mime_type || "image/png", modelo };
+      } catch (err) {
+        console.log(`IMAGEN IA (${modelo}): falló la llamada - ${err.message}`);
+        break;
+      }
+    }
+  }
+  return null;
+}
+
+// Guarda la imagen en el repo, achicada y comprimida (si "sharp" está disponible).
+async function guardarImagenIA(imagen, slug) {
+  const buffer = Buffer.from(imagen.base64, "base64");
+  fs.mkdirSync("img/ia", { recursive: true });
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${GEMINI_API_KEY}`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{
-          parts: [{
-            text: `Editorial news illustration, tasteful and neutral, no real recognizable people's faces, no text or watermarks in the image: ${promptImagen}`,
-          }],
-        }],
-        generationConfig: { responseModalities: ["IMAGE"] },
-      }),
-    });
-    const texto = await res.text();
-    let data;
-    try {
-      data = JSON.parse(texto);
-    } catch {
-      console.log("Gemini (imagen) devolvió algo raro, no JSON.");
-      return null;
-    }
-    if (!res.ok) {
-      console.log("Error generando imagen con IA:", JSON.stringify(data));
-      return null;
-    }
-    const partes = data?.candidates?.[0]?.content?.parts || [];
-    const parteImagen = partes.find((p) => p.inlineData);
-    if (!parteImagen) {
-      console.log("Gemini no devolvió ninguna imagen (puede haberla rechazado por el tema).");
-      return null;
-    }
-    return {
-      base64: parteImagen.inlineData.data,
-      mime: parteImagen.inlineData.mimeType || "image/png",
-    };
+    const sharp = (await import("sharp")).default;
+    const ruta = `img/ia/${slug}.jpg`;
+    await sharp(buffer).resize({ width: 1280, withoutEnlargement: true }).jpeg({ quality: 80 }).toFile(ruta);
+    return `/${ruta}`;
   } catch (err) {
-    console.log("Fallo generando la imagen con IA:", err.message);
-    return null;
+    console.log("No pude comprimir la imagen, la guardo tal cual:", err.message);
+    const ext = imagen.mime.includes("png") ? "png" : "jpg";
+    const ruta = `img/ia/${slug}.${ext}`;
+    fs.writeFileSync(ruta, buffer);
+    return `/${ruta}`;
   }
 }
 
-async function buscarImagen(consulta, soloWikimedia = true) {
+// Respaldo: busca en Wikimedia Commons (vía Openverse), elige una AL AZAR entre varias y nunca repite una ya usada.
+async function buscarImagen(consulta, usadas = []) {
   try {
     const params = new URLSearchParams({
       q: consulta,
+      source: "wikimedia",
       license_type: "commercial",
       mature: "false",
-      page_size: "6",
+      page_size: "30",
     });
-    if (soloWikimedia) params.set("source", "wikimedia");
-
     const url = `https://api.openverse.org/v1/images/?${params.toString()}`;
     const res = await fetch(url, { headers: { "User-Agent": "rtv-noticias-bot/1.0 (sitio de noticias)" } });
     const texto = await res.text();
@@ -138,17 +176,17 @@ async function buscarImagen(consulta, soloWikimedia = true) {
       console.log(`Openverse devolvió algo raro (no JSON) para "${consulta}", status ${res.status}`);
       return null;
     }
-
     if (!res.ok) {
       console.log(`Error de Openverse para "${consulta}":`, JSON.stringify(data));
       return null;
     }
-    if (!data.results || data.results.length === 0) {
-      console.log(`Sin resultados en Openverse para: "${consulta}" (solo Wikimedia: ${soloWikimedia})`);
+
+    const candidatos = (data.results || []).filter((r) => r.url && !usadas.includes(r.url));
+    if (candidatos.length === 0) {
+      console.log(`Sin imágenes nuevas en Wikimedia para: "${consulta}"`);
       return null;
     }
-
-    const item = data.results[0];
+    const item = candidatos[Math.floor(Math.random() * candidatos.length)];
     return { url: item.url, autor: item.creator || "Wikimedia Commons" };
   } catch (err) {
     console.log(`Fallo la búsqueda de imagen para "${consulta}":`, err.message);
@@ -220,23 +258,27 @@ Texto: ${textoOriginal}`;
     let rutaImagen = "";
     let creditoImagen = "";
 
-    const imagenIA = promptImagen ? await generarImagenIA(promptImagen) : null;
+    // Si la IA de texto no armó la descripción de la imagen, usamos una genérica según la categoría.
+    const promptFinal =
+      promptImagen ||
+      `a general editorial illustration about ${categoriaEnIngles[fuente.categoria] || "the news"}, no people`;
+
+    const imagenIA = await generarImagenIA(promptFinal);
     if (imagenIA) {
-      const ext = imagenIA.mime.includes("png") ? "png" : "jpg";
-      fs.mkdirSync("img/ia", { recursive: true });
-      rutaImagen = `/img/ia/${slug}.${ext}`;
-      fs.writeFileSync(`img/ia/${slug}.${ext}`, Buffer.from(imagenIA.base64, "base64"));
+      rutaImagen = await guardarImagenIA(imagenIA, slug);
       creditoImagen = "Imagen creada con IA";
-      console.log("Imagen generada con IA:", rutaImagen);
+      console.log("Imagen guardada:", rutaImagen);
     } else {
-      console.log("La IA no generó imagen, busco un respaldo en Wikimedia...");
+      console.log("RESPALDO: la IA no pudo generar la imagen, busco una en Wikimedia (sin repetir las ya usadas)...");
+      const usadas = estado.imagenesUsadas || [];
       let imagen = null;
-      if (palabrasImagen) imagen = await buscarImagen(palabrasImagen, true);
-      if (!imagen) imagen = await buscarImagen(categoriaEnIngles[fuente.categoria] || fuente.categoria, true);
-      if (!imagen) imagen = await buscarImagen("news", true);
+      if (palabrasImagen) imagen = await buscarImagen(palabrasImagen, usadas);
+      if (!imagen) imagen = await buscarImagen(categoriaEnIngles[fuente.categoria] || fuente.categoria, usadas);
+      if (!imagen) imagen = await buscarImagen("news", usadas);
       if (imagen) {
         rutaImagen = imagen.url;
         creditoImagen = `Wikimedia Commons / ${imagen.autor}`;
+        estado.imagenesUsadas = [...usadas, imagen.url];
       }
       console.log("Imagen de respaldo:", rutaImagen || "NINGUNA");
     }
