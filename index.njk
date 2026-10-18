@@ -49,6 +49,79 @@ title: Inicio
 </script>
 {% endif %}
 
+{% macro itemMosaico(n, clase) %}
+  {% if n %}
+  <a href="{{ n.url }}" class="mosaico__item {{ clase }}" style="background-image:url('{{ n.data.imagen }}')">
+    <div class="mosaico__texto">
+      {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
+      <span class="mosaico__fecha">{{ n.date | fecha }}</span>
+      <h3 class="mosaico__titulo">{{ n.data.title }}</h3>
+    </div>
+  </a>
+  {% endif %}
+{% endmacro %}
+
+{% set deportes = collections.porCategoria.deportes %}
+{% set internacional = collections.porCategoria.internacional %}
+{% set entretenimiento = collections.porCategoria.entretenimiento %}
+
+{% if deportes or internacional or entretenimiento %}
+<section class="mosaico" id="mosaico">
+  {{ itemMosaico(deportes[0], "mosaico__izq1") }}
+  {{ itemMosaico(deportes[1], "mosaico__izq2") }}
+
+  {% if internacional and internacional.length %}
+  {% set centro = internacional.slice(0, 3) %}
+  <div class="mosaico__centro" id="mosaicoCentro">
+    {% for n in centro %}
+    <a href="{{ n.url }}" class="mosaico__slide{% if loop.first %} mosaico__slide--activa{% endif %}" style="background-image:url('{{ n.data.imagen }}')">
+      <div class="mosaico__texto">
+        {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
+        <span class="mosaico__fecha">{{ n.date | fecha }}</span>
+        <h2 class="mosaico__titulo">{{ n.data.title }}</h2>
+        <p class="mosaico__resumen">{{ n.data.resumen | truncar(28) }}</p>
+      </div>
+    </a>
+    {% endfor %}
+    {% if centro.length > 1 %}
+    <div class="mosaico__puntos">
+      {% for n in centro %}
+        <button class="mosaico__punto{% if loop.first %} mosaico__punto--activo{% endif %}" data-i="{{ loop.index0 }}" aria-label="Ver noticia {{ loop.index }}"></button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {{ itemMosaico(entretenimiento[0], "mosaico__der1") }}
+  {{ itemMosaico(entretenimiento[1], "mosaico__der2") }}
+</section>
+
+<script>
+(function () {
+  var cont = document.getElementById("mosaicoCentro");
+  if (!cont) return;
+  var slides = cont.querySelectorAll(".mosaico__slide");
+  var puntos = cont.querySelectorAll(".mosaico__punto");
+  if (slides.length < 2) return;
+  var actual = 0;
+
+  function ir(i) {
+    slides[actual].classList.remove("mosaico__slide--activa");
+    if (puntos[actual]) puntos[actual].classList.remove("mosaico__punto--activo");
+    actual = (i + slides.length) % slides.length;
+    slides[actual].classList.add("mosaico__slide--activa");
+    if (puntos[actual]) puntos[actual].classList.add("mosaico__punto--activo");
+  }
+
+  puntos.forEach(function (p) {
+    p.addEventListener("click", function () { ir(parseInt(p.dataset.i, 10)); });
+  });
+  setInterval(function () { ir(actual + 1); }, 6000);
+})();
+</script>
+{% endif %}
+
 <section class="seccion" id="ultimas">
   <h2 class="seccion__titulo">Últimas noticias</h2>
   <div class="grid">
@@ -58,24 +131,14 @@ title: Inicio
   </div>
 </section>
 
-{% if collections.porCategoria.deportes %}
-<section class="seccion seccion--deportes" id="deportes">
-  <h2 class="seccion__titulo">Deportes</h2>
-  <div class="grid">
-    {% for noticia in collections.porCategoria.deportes %}
+{% for cat in collections.categoriasLista %}
+<section class="fila-categoria seccion--{{ cat.nombre }}" id="{{ cat.nombre }}">
+  <h2 class="fila-categoria__titulo">{{ cat.nombre }}</h2>
+  <a class="fila-categoria__ver" href="/categorias/{{ cat.nombre }}/">Ver todas →</a>
+  <div class="fila-scroll">
+    {% for noticia in cat.noticias.slice(0, 12) %}
       {% include "card.njk" %}
     {% endfor %}
   </div>
 </section>
-{% endif %}
-
-{% if collections.porCategoria.politica %}
-<section class="seccion seccion--politica" id="politica">
-  <h2 class="seccion__titulo">Política</h2>
-  <div class="grid">
-    {% for noticia in collections.porCategoria.politica %}
-      {% include "card.njk" %}
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
+{% endfor %}
