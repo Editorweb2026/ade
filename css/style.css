@@ -333,9 +333,10 @@ nav a:hover { color: #ff2d2d; }
 }
 
 .card__img {
+  display: block;
+  width: 100%;
   height: 160px;
-  background-size: cover;
-  background-position: center;
+  object-fit: cover;
   background-color: var(--linea);
 }
 
@@ -525,9 +526,29 @@ a:focus-visible {
   padding: 0 24px;
   display: grid;
   grid-template-columns: 1fr 2fr 1fr;
-  grid-template-rows: 210px 210px;
+  grid-template-rows: auto 210px 210px;
   gap: 8px;
 }
+
+/* Títulos arriba de cada columna */
+.mosaico__cab {
+  display: block;
+  padding: 7px 12px;
+  color: #fff;
+  background: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mosaico__cab--deportes { background: var(--deportes); }
+.mosaico__cab--internacional { background: var(--internacional); }
+.mosaico__cab--entretenimiento { background: var(--entretenimiento); }
+
+.mosaico__cab-izq { grid-column: 1; grid-row: 1; }
+.mosaico__cab-centro { grid-column: 2; grid-row: 1; }
+.mosaico__cab-der { grid-column: 3; grid-row: 1; }
 
 .mosaico__item,
 .mosaico__slide {
@@ -536,8 +557,14 @@ a:focus-visible {
   overflow: hidden;
   color: #fff;
   background-color: #222;
-  background-size: cover;
-  background-position: center;
+}
+
+.mosaico__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .mosaico__item::after,
@@ -579,14 +606,14 @@ a:focus-visible {
   opacity: 0.92;
 }
 
-.mosaico__izq1 { grid-column: 1; grid-row: 1; }
-.mosaico__izq2 { grid-column: 1; grid-row: 2; }
-.mosaico__der1 { grid-column: 3; grid-row: 1; }
-.mosaico__der2 { grid-column: 3; grid-row: 2; }
+.mosaico__izq1 { grid-column: 1; grid-row: 2; }
+.mosaico__izq2 { grid-column: 1; grid-row: 3; }
+.mosaico__der1 { grid-column: 3; grid-row: 2; }
+.mosaico__der2 { grid-column: 3; grid-row: 3; }
 
 .mosaico__centro {
   grid-column: 2;
-  grid-row: 1 / 3;
+  grid-row: 2 / 4;
   position: relative;
   overflow: hidden;
   background: #222;
@@ -626,17 +653,21 @@ a:focus-visible {
 
 .mosaico__punto--activo { background: #fff; }
 
+/* Celular: internacional arriba, y debajo deportes (izquierda) y entretenimiento (derecha) */
 @media (max-width: 720px) {
   .mosaico {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 240px 150px 150px;
+    grid-template-rows: auto 230px auto 150px 150px;
     gap: 6px;
   }
-  .mosaico__centro { grid-column: 1 / 3; grid-row: 1; }
-  .mosaico__izq1 { grid-column: 1; grid-row: 2; }
-  .mosaico__izq2 { grid-column: 2; grid-row: 2; }
-  .mosaico__der1 { grid-column: 1; grid-row: 3; }
-  .mosaico__der2 { grid-column: 2; grid-row: 3; }
+  .mosaico__cab-centro { grid-column: 1 / 3; grid-row: 1; }
+  .mosaico__centro { grid-column: 1 / 3; grid-row: 2; }
+  .mosaico__cab-izq { grid-column: 1; grid-row: 3; }
+  .mosaico__cab-der { grid-column: 2; grid-row: 3; }
+  .mosaico__izq1 { grid-column: 1; grid-row: 4; }
+  .mosaico__izq2 { grid-column: 1; grid-row: 5; }
+  .mosaico__der1 { grid-column: 2; grid-row: 4; }
+  .mosaico__der2 { grid-column: 2; grid-row: 5; }
   .mosaico__slide .mosaico__titulo { font-size: 19px; }
   .mosaico__titulo { font-size: 13px; }
   .mosaico__texto { padding: 9px; }
