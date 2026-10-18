@@ -51,7 +51,8 @@ title: Inicio
 
 {% macro itemMosaico(n, clase) %}
   {% if n %}
-  <a href="{{ n.url }}" class="mosaico__item {{ clase }}" style="background-image:url('{{ n.data.imagen }}')">
+  <a href="{{ n.url }}" class="mosaico__item {{ clase }}">
+    {% if n.data.imagen %}<img class="mosaico__img" src="{{ n.data.imagen | miniatura(500) }}" alt="" decoding="async">{% endif %}
     <div class="mosaico__texto">
       {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
       <span class="mosaico__fecha">{{ n.date | fecha }}</span>
@@ -67,6 +68,17 @@ title: Inicio
 
 {% if deportes or internacional or entretenimiento %}
 <section class="mosaico" id="mosaico">
+
+  {% if deportes and deportes.length %}
+    <a class="mosaico__cab mosaico__cab--deportes mosaico__cab-izq" href="/categorias/deportes/">Deportes</a>
+  {% endif %}
+  {% if internacional and internacional.length %}
+    <a class="mosaico__cab mosaico__cab--internacional mosaico__cab-centro" href="/categorias/internacional/">Internacional</a>
+  {% endif %}
+  {% if entretenimiento and entretenimiento.length %}
+    <a class="mosaico__cab mosaico__cab--entretenimiento mosaico__cab-der" href="/categorias/entretenimiento/">Entretenimiento</a>
+  {% endif %}
+
   {{ itemMosaico(deportes[0], "mosaico__izq1") }}
   {{ itemMosaico(deportes[1], "mosaico__izq2") }}
 
@@ -74,7 +86,14 @@ title: Inicio
   {% set centro = internacional.slice(0, 3) %}
   <div class="mosaico__centro" id="mosaicoCentro">
     {% for n in centro %}
-    <a href="{{ n.url }}" class="mosaico__slide{% if loop.first %} mosaico__slide--activa{% endif %}" style="background-image:url('{{ n.data.imagen }}')">
+    <a href="{{ n.url }}" class="mosaico__slide{% if loop.first %} mosaico__slide--activa{% endif %}">
+      {% if n.data.imagen %}
+        {% if loop.first %}
+          <img class="mosaico__img" src="{{ n.data.imagen | miniatura(960) }}" alt="" fetchpriority="high" decoding="async">
+        {% else %}
+          <img class="mosaico__img" src="{{ n.data.imagen | miniatura(960) }}" alt="" loading="lazy" decoding="async">
+        {% endif %}
+      {% endif %}
       <div class="mosaico__texto">
         {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
         <span class="mosaico__fecha">{{ n.date | fecha }}</span>
