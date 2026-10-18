@@ -23,7 +23,11 @@ function iconoClima(simbolo = "") {
 }
 
 async function pedirJSON(url) {
-  const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" } });
+  // Si una fuente tarda más de 4 segundos, se descarta para no hacer esperar a nadie.
+  const res = await fetch(url, {
+    headers: { "User-Agent": UA, Accept: "application/json" },
+    signal: AbortSignal.timeout(4000),
+  });
   if (!res.ok) throw new Error(`${url} respondió ${res.status}`);
   return res.json();
 }
