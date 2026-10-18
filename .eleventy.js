@@ -28,6 +28,19 @@ module.exports = function (eleventyConfig) {
     return partes.slice(0, palabras).join(" ") + "…";
   });
 
+  // Pide a Wikimedia una miniatura del tamaño justo en vez de la foto original (que puede pesar varios MB).
+  // Wikimedia solo acepta ciertos anchos: 250, 330, 500, 960, 1280, 1920. Las fotos propias (/img/...) quedan igual.
+  const PASOS_WIKIMEDIA = [250, 330, 500, 960, 1280, 1920];
+  eleventyConfig.addFilter("miniatura", (url, ancho = 500) => {
+    if (!url) return "";
+    const m = url.match(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/([a-z]+)\/([0-9a-f]\/[0-9a-f]{2})\/([^/]+)$/i);
+    if (!m) return url;
+    const [, proyecto, ruta, nombre] = m;
+    if (!/\.(jpe?g|png)$/i.test(nombre)) return url;
+    const paso = PASOS_WIKIMEDIA.find((n) => n >= ancho) || 1280;
+    return `https://upload.wikimedia.org/wikipedia/${proyecto}/thumb/${ruta}/${nombre}/${paso}px-${nombre}`;
+  });
+
   // Convierte una categoría (texto suelto o lista) siempre en lista, para poder recorrerla igual en las plantillas
   eleventyConfig.addFilter("comoLista", (valor) => {
     if (!valor) return [];
