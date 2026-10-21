@@ -1,10 +1,6 @@
 <article class="card">
   <a href="{{ noticia.url }}" class="card__link">
-    {% if noticia.data.imagen %}
-      <img class="card__img" src="{{ noticia.data.imagen | miniatura(500) }}" alt="" loading="lazy" decoding="async" width="500" height="313">
-    {% else %}
-      <div class="card__img card__img--vacia"></div>
-    {% endif %}
+    <img class="card__img" src="{{ noticia.data.imagen | conImagen | miniatura(500) }}" alt="" loading="lazy" decoding="async" width="500" height="313">
     <div class="card__body">
       {% for cat in noticia.data.categoria | comoLista %}
         <span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>
