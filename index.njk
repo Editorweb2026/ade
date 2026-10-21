@@ -52,7 +52,7 @@ title: Inicio
 {% macro itemMosaico(n, clase) %}
   {% if n %}
   <a href="{{ n.url }}" class="mosaico__item {{ clase }}">
-    {% if n.data.imagen %}<img class="mosaico__img" src="{{ n.data.imagen | miniatura(500) }}" alt="" decoding="async">{% endif %}
+    <img class="mosaico__img" src="{{ n.data.imagen | conImagen | miniatura(500) }}" alt="" decoding="async">
     <div class="mosaico__texto">
       {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
       <span class="mosaico__fecha">{{ n.date | fecha }}</span>
@@ -87,12 +87,10 @@ title: Inicio
   <div class="mosaico__centro" id="mosaicoCentro">
     {% for n in centro %}
     <a href="{{ n.url }}" class="mosaico__slide{% if loop.first %} mosaico__slide--activa{% endif %}">
-      {% if n.data.imagen %}
-        {% if loop.first %}
-          <img class="mosaico__img" src="{{ n.data.imagen | miniatura(960) }}" alt="" fetchpriority="high" decoding="async">
-        {% else %}
-          <img class="mosaico__img" src="{{ n.data.imagen | miniatura(960) }}" alt="" loading="lazy" decoding="async">
-        {% endif %}
+      {% if loop.first %}
+        <img class="mosaico__img" src="{{ n.data.imagen | conImagen | miniatura(960) }}" alt="" fetchpriority="high" decoding="async">
+      {% else %}
+        <img class="mosaico__img" src="{{ n.data.imagen | conImagen | miniatura(960) }}" alt="" loading="lazy" decoding="async">
       {% endif %}
       <div class="mosaico__texto">
         {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
