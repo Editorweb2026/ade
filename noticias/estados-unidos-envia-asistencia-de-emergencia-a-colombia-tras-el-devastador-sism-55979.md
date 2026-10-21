@@ -2,7 +2,8 @@
 title: "Estados Unidos envía asistencia de emergencia a Colombia tras el devastador sismo que dejó cientos de víctimas"
 date: "2026-09-08T18:00:55.979Z"
 categoria: internacional
-imagen: ""
+imagen: "/img/ia/estados-unidos-envia-asistencia-de-emergencia-a-colombia-tras-el-devastador-sism-55979.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Tras el potente movimiento telúrico de magnitud 7,4 en Colombia con más de 200 fallecidos, la administración estadounidense despachó una brigada especializada para apoyar las labores de rescate."
 ---
 La tragedia telúrica en territorio colombiano continúa generando conmoción internacional a medida que se actualizan los balances oficiales. El violento sismo, registrado con una magnitud de 7,4 a principios de esta semana, provocó el colapso de múltiples estructuras y se ha cobrado la vida de más de doscientas personas en diversas regiones de la nación.

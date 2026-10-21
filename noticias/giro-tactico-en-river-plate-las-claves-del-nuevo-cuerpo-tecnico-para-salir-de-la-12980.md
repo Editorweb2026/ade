@@ -2,7 +2,8 @@
 title: "Giro táctico en River Plate: las claves del nuevo cuerpo técnico para salir de la crisis"
 date: "2026-09-09T15:15:12.980Z"
 categoria: deportes
-imagen: ""
+imagen: "/img/ia/giro-tactico-en-river-plate-las-claves-del-nuevo-cuerpo-tecnico-para-salir-de-la-12980.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Con solo dos semanas al frente del plantel, la gestión interina introdujo modificaciones tácticas decisivas que le permitieron a River Plate romper una racha negativa."
 ---
 La recientísima etapa de transición en la dirección técnica de River Plate ha comenzado a ofrecer frutos tangibles, marcando un punto de quiebre tras una seguidilla de malos resultados deportivos. La llegada del nuevo esquema de trabajo trajo consigo un cambio de aire indispensable para el plantel profesional.
