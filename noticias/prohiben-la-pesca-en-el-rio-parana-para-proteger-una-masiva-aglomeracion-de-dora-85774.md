@@ -2,7 +2,8 @@
 title: "Prohíben la pesca en el río Paraná para proteger una masiva aglomeración de dorados"
 date: "2026-09-10T15:06:25.774Z"
 categoria: deportes
-imagen: ""
+imagen: "/img/ia/prohiben-la-pesca-en-el-rio-parana-para-proteger-una-masiva-aglomeracion-de-dora-85774.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Las autoridades ambientales de Corrientes implementaron una veda estricta en el río Paraná para resguardar a una gran concentración de peces, aplicando severas sanciones económicas a los infractores."
 ---
 Con el objetivo de preservar la fauna acuática de la región, el gobierno provincial de Corrientes decidió suspender de manera absoluta cualquier tipo de actividad pesquera en un sector específico del río Paraná. La resolución fue dictada por la Dirección de Recursos Naturales tras detectarse la presencia extraordinaria de un numeroso cardumen de dorados en las aguas locales.
