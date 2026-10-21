@@ -2,7 +2,8 @@
 title: "Excluyen a los ejecutivos del reajuste salarial en el gobierno departamental de La Paz"
 date: "2026-09-07T16:40:09.353Z"
 categoria: politica
-imagen: ""
+imagen: "/img/ia/excluyen-a-los-ejecutivos-del-reajuste-salarial-en-el-gobierno-departamental-de--09353.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "El incremento de sueldos no aplicará a los cargos de mayor jerarquía, enfocándose únicamente en el personal técnico y profesional del gobierno departamental."
 ---
 El reajuste de sueldos estipulado dentro del gobierno departamental de La Paz excluyó explícitamente a los funcionarios que ocupan los cargos ejecutivos de mayor jerarquía. La decisión busca direccionar los recursos disponibles hacia el personal que desempeña funciones técnicas dentro de la estructura institucional.
