@@ -28,6 +28,9 @@ module.exports = function (eleventyConfig) {
     return partes.slice(0, palabras).join(" ") + "…";
   });
 
+  // Si una noticia no tiene imagen, se muestra la imagen de marca en vez de un hueco vacío.
+  eleventyConfig.addFilter("conImagen", (url) => url || "/img/default.svg");
+
   // Pide a Wikimedia una miniatura del tamaño justo en vez de la foto original (que puede pesar varios MB).
   // Wikimedia solo acepta ciertos anchos: 250, 330, 500, 960, 1280, 1920. Las fotos propias (/img/...) quedan igual.
   const PASOS_WIKIMEDIA = [250, 330, 500, 960, 1280, 1920];
