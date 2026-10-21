@@ -2,7 +2,8 @@
 title: "Cae en Bolivia un peligroso cabecilla criminal peruano que modificó su rostro con cirugías"
 date: "2026-09-02T08:39:47.914Z"
 categoria: policiales
-imagen: ""
+imagen: "/img/ia/cae-en-bolivia-un-peligroso-cabecilla-criminal-peruano-que-modifico-su-rostro-co-87915.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Las autoridades bolivianas aprehendieron en La Paz al líder del grupo delictivo peruano \"Los Pulpos\", quien intentaba ocultarse tras someterse a procedimientos estéticos para cambiar sus facciones."
 ---
 En un operativo llevado a cabo en la sede de gobierno boliviana, efectivos policiales lograron la captura de un ciudadano peruano de 30 años de edad, identificado por las siglas Jhonson S.C.T. El sujeto era intensamente buscado por la justicia de su país al ser señalado como el máximo responsable de la organización delictiva denominada "Los Pulpos".

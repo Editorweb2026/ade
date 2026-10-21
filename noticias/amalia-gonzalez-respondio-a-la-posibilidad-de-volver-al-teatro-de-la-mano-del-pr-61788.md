@@ -2,7 +2,8 @@
 title: "Amalia González respondió a la posibilidad de volver al teatro de la mano del productor Norberto Marcos"
 date: "2026-09-02T07:19:21.788Z"
 categoria: entretenimiento
-imagen: ""
+imagen: "/img/ia/amalia-gonzalez-respondio-a-la-posibilidad-de-volver-al-teatro-de-la-mano-del-pr-61788.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "La conductora Amalia González se pronunció de manera contundente ante la propuesta del productor Norberto Marcos para concretar su retorno al teatro tras dos décadas."
 ---
 Tras más de veinte años alejada del espectáculo escénico, Amalia "Yuyito" González fijó su postura frente a las recientes declaraciones del productor teatral Norberto Marcos, quien se mostró dispuesto a gestionar el retorno de la presentadora a las tablas.
