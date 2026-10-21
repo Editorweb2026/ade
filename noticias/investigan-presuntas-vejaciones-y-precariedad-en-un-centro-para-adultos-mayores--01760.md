@@ -2,7 +2,8 @@
 title: "Investigan presuntas vejaciones y precariedad en un centro para adultos mayores en Sucre"
 date: "2026-09-12T15:56:41.760Z"
 categoria: policiales
-imagen: ""
+imagen: "/img/ia/investigan-presuntas-vejaciones-y-precariedad-en-un-centro-para-adultos-mayores--01760.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Las autoridades judiciales abrieron una causa contra el encargado de una residencia tras denuncias de agresión y malas condiciones que perjudican a once ancianos."
 ---
 Las autoridades del Ministerio Público iniciaron las averiguaciones correspondientes en torno al funcionamiento de un establecimiento para la tercera edad ubicado en la capital boliviana. La medida responde a una serie de alertas formales sobre la mala atención que recibiría el grupo de residentes bajo la custodia de dicha institución.
