@@ -2,7 +2,8 @@
 title: "La vigencia de Manuel Puig en el teatro contemporáneo a través de la mirada de Claudia Piñeiro"
 date: "2026-09-06T13:19:08.454Z"
 categoria: entretenimiento
-imagen: ""
+imagen: "/img/ia/la-vigencia-de-manuel-puig-en-el-teatro-contemporaneo-a-traves-de-la-mirada-de-c-48455.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "La escritora analiza el impacto actual de la obra de Manuel Puig tras realizar una nueva adaptación teatral que interpela a la sociedad argentina moderna."
 ---
 La reconocida dramaturga y novelista argentina reflexionó recientemente sobre la trascendencia del legado literario de Manuel Puig, tras culminar el proceso de traslación dramática de una de sus obras icónicas hacia las tablas. En este trabajo, la autora destacó la sorprendente capacidad del texto original para entablar un diálogo directo y revelador con las dinámicas de la sociedad contemporánea.

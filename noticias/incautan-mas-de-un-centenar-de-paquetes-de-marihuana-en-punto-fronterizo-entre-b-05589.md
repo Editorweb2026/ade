@@ -2,7 +2,8 @@
 title: "Incautan más de un centenar de paquetes de marihuana en punto fronterizo entre Bolivia y Chile"
 date: "2026-09-07T15:25:05.589Z"
 categoria: policiales
-imagen: ""
+imagen: "/img/ia/incautan-mas-de-un-centenar-de-paquetes-de-marihuana-en-punto-fronterizo-entre-b-05589.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Agentes antinarcóticos descubrieron un importante cargamento de marihuana oculto en el sector de Hito Cajones, Potosí, durante un operativo de vigilancia en la frontera con Chile."
 ---
 Las autoridades antinarcóticos de Bolivia concretaron un significativo decomiso de sustancias ilícitas en el departamento de Potosí. Agentes especializados de la Fuerza Especial de Lucha Contra el Narcotráfico interceptaron más de cien envoltorios que contenían marihuana en una zona remota cercana a la demarcación territorial con Chile.
