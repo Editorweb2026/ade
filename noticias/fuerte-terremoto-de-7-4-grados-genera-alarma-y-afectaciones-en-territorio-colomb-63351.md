@@ -2,7 +2,8 @@
 title: "Fuerte terremoto de 7.4 grados genera alarma y afectaciones en territorio colombiano"
 date: "2026-09-11T15:09:23.351Z"
 categoria: internacional
-imagen: ""
+imagen: "/img/ia/fuerte-terremoto-de-7-4-grados-genera-alarma-y-afectaciones-en-territorio-colomb-63351.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Un potente movimiento telúrico estremeció a las principales urbes de Colombia, donde los organismos de socorro cuantifican los estragos y atienden a la población afectada."
 ---
 Un intenso fenómeno sísmico de magnitud 7.4 se registró recientemente en Colombia, provocando momentos de pánico entre los habitantes de diversas regiones del país. El evento telúrico fue percibido con especial fuerza en importantes centros urbanos como la capital, Bogotá, así como en Medellín y Cali.

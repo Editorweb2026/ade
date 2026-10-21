@@ -2,7 +2,8 @@
 title: "Reconocimiento a la carrera y nuevo estreno: la inagotable pasión de Raúl Perrone por el cine"
 date: "2026-09-12T14:19:18.986Z"
 categoria: entretenimiento
-imagen: ""
+imagen: "/img/ia/reconocimiento-a-la-carrera-y-nuevo-estreno-la-inagotable-pasion-de-raul-perrone-58986.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Tras ser galardonado por su trayectoria en el festival BAFICI, el realizador argentino presenta su película \"Cin3 Fili4\", impulsado por una ininterrumpida necesidad de relatar historias."
 ---
 El cineasta independiente presentó su más reciente producción audiovisual titulada "Cin3 Fili4". El lanzamiento a escala global de este largometraje tuvo lugar en el marco del Buenos Aires Festival Internacional de Cine Independiente (BAFICI), uno de los encuentros más relevantes para la difusión del cine de autor en Sudamérica.
