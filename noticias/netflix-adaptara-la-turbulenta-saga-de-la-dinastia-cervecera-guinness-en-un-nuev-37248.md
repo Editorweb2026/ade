@@ -2,7 +2,8 @@
 title: "Netflix adaptará la turbulenta saga de la dinastía cervecera Guinness en un nuevo drama histórico"
 date: "2026-09-04T23:50:37.248Z"
 categoria: entretenimiento
-imagen: ""
+imagen: "/img/ia/netflix-adaptara-la-turbulenta-saga-de-la-dinastia-cervecera-guinness-en-un-nuev-37248.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Una nueva producción televisiva explorará las tensiones internas y ambiciones de la célebre dinastía irlandesa responsable de la emblemática marca de cerveza."
 ---
 La historia de una de las sagas empresariales más influyentes de Europa llega a la pantalla chica mediante una ambiciosa ficción ambientada en el pasado. La trama explora los entramados de poder, las rivalidades ocultas y los pactos familiares guardados durante generaciones por el clan responsable de construir un emporio cervecero mundial desde Irlanda.

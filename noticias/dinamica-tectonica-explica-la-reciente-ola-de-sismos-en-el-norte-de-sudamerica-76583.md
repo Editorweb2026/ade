@@ -2,7 +2,8 @@
 title: "Dinámica tectónica explica la reciente ola de sismos en el norte de Sudamérica"
 date: "2026-09-04T22:26:16.583Z"
 categoria: internacional
-imagen: ""
+imagen: "/img/ia/dinamica-tectonica-explica-la-reciente-ola-de-sismos-en-el-norte-de-sudamerica-76583.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Expertos analizan cómo la interacción entre diversas placas tectónicas ha desencadenado movimientos telúricos de magnitud similar en varios países sudamericanos durante los últimos días."
 ---
 La recurrencia de movimientos telúricos registrados recientemente en la región andina y el Caribe ha encendido las alarmas de especialistas e investigadores en geofísica. Las sacudidas que afectaron a territorios de Venezuela, Colombia y Perú responden a la constante interacción de las estructuras subterráneas que sustentan la masa continental.
