@@ -2,7 +2,8 @@
 title: "Cuestionan decisiones judiciales recientes tras controvertidos fallos en tribunales federales"
 date: "2026-09-05T07:03:55.612Z"
 categoria: politica
-imagen: ""
+imagen: "/img/ia/cuestionan-decisiones-judiciales-recientes-tras-controvertidos-fallos-en-tribuna-35612.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "El comunicador Pablo Caruso criticó las resoluciones del magistrado, señalando el apartamiento de querellantes en un caso financiero y el rápido cierre de una investigación sobre valijas sospechosas."
 ---
 Las recientes determinaciones tomadas por el magistrado Yadarola han generado fuertes cuestionamientos en el ámbito periodístico e institucional. Durante una reciente emisión del programa QR!, el periodista Pablo Caruso puso en duda la oportunidad y el alcance de una serie de resoluciones dictadas por el funcionario judicial en distintas causas de relevancia pública.

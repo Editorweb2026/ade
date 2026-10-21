@@ -2,7 +2,8 @@
 title: "Detienen a dos educadores en La Paz por presuntos abusos contra adolescentes"
 date: "2026-09-05T01:16:02.138Z"
 categoria: policiales
-imagen: ""
+imagen: "/img/ia/detienen-a-dos-educadores-en-la-paz-por-presuntos-abusos-contra-adolescentes-62138.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Las autoridades del departamento paceño capturaron a dos maestros implicados en agresiones sexuales independientes en perjuicio de estudiantes menores de edad."
 ---
 Las fuerzas de seguridad en el departamento de La Paz concretaron recientemente la detención de dos instructores escolares. Ambos hombres enfrentan acusaciones formales por conductas de índole sexual inapropiadas que habrían afectado a varias alumnas adolescentes en episodios no relacionados entre sí.
