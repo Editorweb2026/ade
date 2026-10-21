@@ -2,7 +2,8 @@
 title: "Levantan las protestas en Yapacaní tras concretar un plan para el abasto de carburantes"
 date: "2026-09-04T07:30:32.736Z"
 categoria: politica
-imagen: ""
+imagen: "/img/ia/levantan-las-protestas-en-yapacani-tras-concretar-un-plan-para-el-abasto-de-carb-32736.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Un pacto entre las autoridades y los sectores movilizados permitió despejar las carreteras mediante la asignación semanal de combustible para los agricultores de la zona."
 ---
 Las rutas de acceso en la zona de Yapacaní quedaron nuevamente expeditas tras el levantamiento de las medidas de presión que interrumpían la circulación vehicular. La decisión fue tomada por los manifestantes luego de sostener negociaciones con los entes gubernamentales y formalizar un compromiso para resolver la escasez de carburantes que afectaba sus actividades cotidianas.

@@ -2,7 +2,8 @@
 title: "Encuesta electoral perfila las alianzas clave para los comicios de 2027"
 date: "2026-09-04T08:47:51.423Z"
 categoria: politica
-imagen: ""
+imagen: "/img/ia/encuesta-electoral-perfila-las-alianzas-clave-para-los-comicios-de-2027-71423.jpg"
+imagenCredito: "Imagen creada con IA"
 resumen: "Un estudio de opinión proyectó las elecciones de 2027 y concluyó que el oficialismo logra su mayor ventaja competitiva al incluir a Patricia Bullrich en la fórmula presidencial."
 ---
 Un reciente relevamiento elaborado por la consultora Isasi Burdman analizó las proyecciones políticas de cara a las elecciones presidenciales previstas para el año 2027. El estudio evaluó la receptividad del electorado ante distintas combinaciones de candidatos dentro del espacio oficialista de La Libertad Avanza, midiéndolas frente a la principal figura de la oposición.
