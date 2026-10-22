@@ -52,7 +52,7 @@ title: Inicio
 {% macro itemMosaico(n, clase) %}
   {% if n %}
   <a href="{{ n.url }}" class="mosaico__item {{ clase }}">
-    <img class="mosaico__img" src="{{ n.data.imagen | conImagen | miniatura(500) }}" alt="" decoding="async">
+    {% if n.data.imagen %}<img class="mosaico__img" src="{{ n.data.imagen | miniatura(500) }}" alt="" decoding="async">{% endif %}
     <div class="mosaico__texto">
       {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
       <span class="mosaico__fecha">{{ n.date | fecha }}</span>
@@ -63,34 +63,43 @@ title: Inicio
 {% endmacro %}
 
 {% set deportes = collections.porCategoria.deportes %}
-{% set internacional = collections.porCategoria.internacional %}
 {% set entretenimiento = collections.porCategoria.entretenimiento %}
 
-{% if deportes or internacional or entretenimiento %}
+{% set centro = collections.noticias.slice(0, 3) %}
+{% set urlsCentro = [] %}
+{% for n in centro %}{% set _u = urlsCentro.push(n.url) %}{% endfor %}
+
+{% set izq = [] %}
+{% for n in deportes %}{% if izq.length < 2 and not (n.url in urlsCentro) %}{% set _a = izq.push(n) %}{% endif %}{% endfor %}
+{% set der = [] %}
+{% for n in entretenimiento %}{% if der.length < 2 and not (n.url in urlsCentro) %}{% set _b = der.push(n) %}{% endif %}{% endfor %}
+
+{% if centro.length or izq.length or der.length %}
 <section class="mosaico" id="mosaico">
 
-  {% if deportes and deportes.length %}
+  {% if izq.length %}
     <a class="mosaico__cab mosaico__cab--deportes mosaico__cab-izq" href="/categorias/deportes/">Deportes</a>
   {% endif %}
-  {% if internacional and internacional.length %}
-    <a class="mosaico__cab mosaico__cab--internacional mosaico__cab-centro" href="/categorias/internacional/">Internacional</a>
+  {% if centro.length %}
+    <a class="mosaico__cab mosaico__cab-centro" style="background: var(--wire-blue);" href="/noticias/">Últimas noticias</a>
   {% endif %}
-  {% if entretenimiento and entretenimiento.length %}
+  {% if der.length %}
     <a class="mosaico__cab mosaico__cab--entretenimiento mosaico__cab-der" href="/categorias/entretenimiento/">Entretenimiento</a>
   {% endif %}
 
-  {{ itemMosaico(deportes[0], "mosaico__izq1") }}
-  {{ itemMosaico(deportes[1], "mosaico__izq2") }}
+  {{ itemMosaico(izq[0], "mosaico__izq1") }}
+  {{ itemMosaico(izq[1], "mosaico__izq2") }}
 
-  {% if internacional and internacional.length %}
-  {% set centro = internacional.slice(0, 3) %}
+  {% if centro.length %}
   <div class="mosaico__centro" id="mosaicoCentro">
     {% for n in centro %}
     <a href="{{ n.url }}" class="mosaico__slide{% if loop.first %} mosaico__slide--activa{% endif %}">
-      {% if loop.first %}
-        <img class="mosaico__img" src="{{ n.data.imagen | conImagen | miniatura(960) }}" alt="" fetchpriority="high" decoding="async">
-      {% else %}
-        <img class="mosaico__img" src="{{ n.data.imagen | conImagen | miniatura(960) }}" alt="" loading="lazy" decoding="async">
+      {% if n.data.imagen %}
+        {% if loop.first %}
+          <img class="mosaico__img" src="{{ n.data.imagen | miniatura(960) }}" alt="" fetchpriority="high" decoding="async">
+        {% else %}
+          <img class="mosaico__img" src="{{ n.data.imagen | miniatura(960) }}" alt="" loading="lazy" decoding="async">
+        {% endif %}
       {% endif %}
       <div class="mosaico__texto">
         {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
@@ -110,8 +119,8 @@ title: Inicio
   </div>
   {% endif %}
 
-  {{ itemMosaico(entretenimiento[0], "mosaico__der1") }}
-  {{ itemMosaico(entretenimiento[1], "mosaico__der2") }}
+  {{ itemMosaico(der[0], "mosaico__der1") }}
+  {{ itemMosaico(der[1], "mosaico__der2") }}
 </section>
 
 <script>
