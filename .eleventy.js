@@ -4,6 +4,17 @@ module.exports = function (eleventyConfig) {
   // ordenada alfabéticamente.
   const ORDEN_CATEGORIAS = ["deportes", "internacional", "politica", "policiales", "entretenimiento"];
 
+  // Iguala cómo se escribe una categoría: "Policiales", "policiales " y "policíales" son la misma.
+  // Así una noticia escrita a mano con otra mayúscula no crea una categoría duplicada.
+  function normalizarCategoria(c) {
+    return String(c)
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, "-");
+  }
+
   // Copia tal cual las carpetas de estilos e imágenes al sitio final
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("img");
@@ -47,13 +58,15 @@ module.exports = function (eleventyConfig) {
   // Convierte una categoría (texto suelto o lista) siempre en lista, para poder recorrerla igual en las plantillas
   eleventyConfig.addFilter("comoLista", (valor) => {
     if (!valor) return [];
-    return Array.isArray(valor) ? valor : [valor];
+    const lista = Array.isArray(valor) ? valor : [valor];
+    return [...new Set(lista.map(normalizarCategoria).filter(Boolean))];
   });
 
   function categoriasDe(item) {
     const cat = item.data.categoria;
     if (!cat) return [];
-    return Array.isArray(cat) ? cat : [cat];
+    const lista = Array.isArray(cat) ? cat : [cat];
+    return [...new Set(lista.map(normalizarCategoria).filter(Boolean))];
   }
 
   function agruparPorCategoria(items) {
