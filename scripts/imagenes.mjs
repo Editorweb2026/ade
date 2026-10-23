@@ -9,6 +9,12 @@ const CF_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 
 export const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Escribe en el registro cuántos segundos pasaron desde que arrancó, para ver dónde se pierde tiempo.
+const INICIO = Date.now();
+export function marca(texto) {
+  console.log(`[${Math.round((Date.now() - INICIO) / 1000)}s] ${texto}`);
+}
+
 export function slugify(texto) {
   return texto
     .toLowerCase()
@@ -20,46 +26,48 @@ export function slugify(texto) {
 }
 
 // ---------- Gemini (solo texto, que sí es gratis) ----------
+// Si un modelo está saturado o no responde, se pasa enseguida al siguiente.
+const MODELOS_TEXTO = ["gemini-3.6-flash", "gemini-flash-latest", "gemini-flash-lite-latest"];
+
 export async function llamarGemini(prompt) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${GEMINI_API_KEY}`;
   let ultimoError = "";
 
-  for (let intento = 1; intento <= 4; intento++) {
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-        signal: AbortSignal.timeout(90000),
-      });
-      const crudo = await res.text();
-      let data = null;
+  for (let vuelta = 1; vuelta <= 2; vuelta++) {
+    for (const modelo of MODELOS_TEXTO) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${GEMINI_API_KEY}`;
       try {
-        data = JSON.parse(crudo);
-      } catch {
-        ultimoError = `respuesta no válida (status ${res.status})`;
-      }
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+          signal: AbortSignal.timeout(40000),
+        });
+        const crudo = await res.text();
+        let data = null;
+        try {
+          data = JSON.parse(crudo);
+        } catch {
+          ultimoError = `${modelo}: respuesta no válida (status ${res.status})`;
+        }
 
-      if (data && res.ok) {
-        const texto = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
-        if (texto) return texto;
-        ultimoError = "Gemini no devolvió texto";
-      } else if (data) {
-        ultimoError = JSON.stringify(data).slice(0, 300);
-        const sePuedeReintentar = res.status === 429 || res.status >= 500;
-        if (!sePuedeReintentar) throw new Error("Error de Gemini: " + ultimoError);
+        if (data && res.ok) {
+          const texto = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+          if (texto) return texto;
+          ultimoError = `${modelo}: no devolvió texto`;
+        } else if (data) {
+          ultimoError = `${modelo}: ${res.status} ${JSON.stringify(data?.error?.message || data).slice(0, 160)}`;
+        }
+      } catch (err) {
+        ultimoError = `${modelo}: ${err.message}`;
       }
-    } catch (err) {
-      if (err.message.startsWith("Error de Gemini")) throw err;
-      ultimoError = err.message;
+      console.log(`Gemini no respondió (${ultimoError.slice(0, 150)}). Pruebo con el siguiente modelo...`);
     }
-
-    if (intento < 4) {
-      console.log(`Gemini no respondió bien (${ultimoError.slice(0, 120)}). Reintento ${intento + 1} de 4 en 15s...`);
-      await esperar(15000);
+    if (vuelta < 2) {
+      console.log("Ningún modelo respondió. Espero 20s y vuelvo a intentar...");
+      await esperar(20000);
     }
   }
-  throw new Error("Gemini falló 4 veces seguidas: " + ultimoError);
+  throw new Error("Gemini no respondió con ningún modelo. Último error: " + ultimoError);
 }
 
 // ---------- Cómo describir la imagen ----------
@@ -88,13 +96,13 @@ export async function generarImagenIA(promptEscena) {
   const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/@cf/black-forest-labs/flux-1-schnell`;
   const prompt = `${promptEscena}. Realistic editorial news photograph, no text, no watermark, no logos, no recognizable real person's face.`.slice(0, 1800);
 
-  for (let intento = 1; intento <= 3; intento++) {
+  for (let intento = 1; intento <= 2; intento++) {
     try {
       const res = await fetch(url, {
         method: "POST",
         headers: { Authorization: `Bearer ${CF_API_TOKEN}`, "Content-Type": "application/json" },
         body: JSON.stringify({ prompt, steps: 4 }),
-        signal: AbortSignal.timeout(120000),
+        signal: AbortSignal.timeout(60000),
       });
 
       const tipo = res.headers.get("content-type") || "";
@@ -121,14 +129,14 @@ export async function generarImagenIA(promptEscena) {
         console.log("IMAGEN IA: el token de Cloudflare no es válido o no tiene permiso de Workers AI.");
         return null;
       }
-      if ((res.status === 429 || res.status >= 500) && intento < 3) {
+      if ((res.status === 429 || res.status >= 500) && intento < 2) {
         await esperar(10000 * intento);
         continue;
       }
       return null;
     } catch (err) {
       console.log(`IMAGEN IA (Cloudflare FLUX): falló la llamada - ${err.message}`);
-      if (intento < 3) {
+      if (intento < 2) {
         await esperar(10000 * intento);
         continue;
       }
