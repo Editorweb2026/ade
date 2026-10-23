@@ -55,24 +55,15 @@ title: Inicio
     {% if n.data.imagen %}<img class="mosaico__img" src="{{ n.data.imagen | miniatura(500) }}" alt="" decoding="async">{% endif %}
     <div class="mosaico__texto">
       {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
-      <span class="mosaico__fecha">{{ n.date | fecha }}</span>
       <h3 class="mosaico__titulo">{{ n.data.title }}</h3>
     </div>
   </a>
   {% endif %}
 {% endmacro %}
 
-{% set deportes = collections.porCategoria.deportes %}
-{% set entretenimiento = collections.porCategoria.entretenimiento %}
-
-{% set centro = collections.noticias.slice(0, 3) %}
-{% set urlsCentro = [] %}
-{% for n in centro %}{% set _u = urlsCentro.push(n.url) %}{% endfor %}
-
-{% set izq = [] %}
-{% for n in deportes %}{% if izq.length < 2 and not (n.url in urlsCentro) %}{% set _a = izq.push(n) %}{% endif %}{% endfor %}
-{% set der = [] %}
-{% for n in entretenimiento %}{% if der.length < 2 and not (n.url in urlsCentro) %}{% set _b = der.push(n) %}{% endif %}{% endfor %}
+{% set centro = collections.portada.centro %}
+{% set izq = collections.portada.izq %}
+{% set der = collections.portada.der %}
 
 {% if centro.length or izq.length or der.length %}
 <section class="mosaico" id="mosaico">
@@ -103,9 +94,7 @@ title: Inicio
       {% endif %}
       <div class="mosaico__texto">
         {% for cat in n.data.categoria | comoLista %}<span class="eyebrow eyebrow--{{ cat }}">{{ cat }}</span>{% endfor %}
-        <span class="mosaico__fecha">{{ n.date | fecha }}</span>
         <h2 class="mosaico__titulo">{{ n.data.title }}</h2>
-        <p class="mosaico__resumen">{{ n.data.resumen | truncar(28) }}</p>
       </div>
     </a>
     {% endfor %}
