@@ -112,6 +112,19 @@ module.exports = function (eleventyConfig) {
     return nombres.map((nombre) => ({ nombre, noticias: agrupadas[nombre] }));
   });
 
+  // Qué noticia va en cada lugar del recuadro de la portada:
+  //  - centro: las 3 últimas publicadas, de cualquier categoría
+  //  - izq: las 2 últimas de deportes, der: las 2 últimas de entretenimiento
+  // Las columnas de los costados saltean las que ya salen en el centro, para no repetir.
+  eleventyConfig.addCollection("portada", function (collectionApi) {
+    const todas = collectionApi.getFilteredByGlob("noticias/*.md").sort((a, b) => b.date - a.date);
+    const centro = todas.slice(0, 3);
+    const usadas = new Set(centro.map((n) => n.url));
+    const deLaCategoria = (cat) =>
+      todas.filter((n) => categoriasDe(n).includes(cat) && !usadas.has(n.url)).slice(0, 2);
+    return { centro, izq: deLaCategoria("deportes"), der: deLaCategoria("entretenimiento") };
+  });
+
   return {
     dir: {
       input: ".",
