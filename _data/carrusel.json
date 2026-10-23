@@ -1,7 +1,6 @@
 [
   { "imagen": "img/westone%20car.jpg", "alt": "Foto 1" },
    { "imagen": "/img/redww.webp", "alt": "Foto 2" },
-   { "imagen": "/img/lopret.webp", "alt": "Foto 4" },
   { "imagen": "/img/rtvcar.webp", "alt": "Foto 5" },
   { "imagen": "/img/rtvplaycarr.webp", "alt": "Foto 6" }
 ]
