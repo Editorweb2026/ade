@@ -25,16 +25,17 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - name: Clonar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Instalar Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Instalar dependencias
         run: npm install rss-parser sharp --no-save
@@ -46,12 +47,19 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node scripts/publicar-noticia.js
 
-      - name: Subir la noticia nueva al repositorio
+      - name: Subir los cambios al repositorio
         run: |
           git config user.name "Publicador automático"
           git config user.email "actions@github.com"
           git add noticias scripts/estado.json img
-          git diff --staged --quiet || git commit -m "Nueva noticia automática"
+          if git diff --staged --quiet; then
+            echo "No hay nada para subir."
+          elif git diff --staged --name-only | grep -q '^noticias/'; then
+            git commit -m "Nueva noticia automática"
+          else
+            # Solo cambió el registro de rotación (no hubo noticia nueva): que no gaste una compilación de Cloudflare.
+            git commit -m "[CI Skip] Avance de rotación del bot (sin noticia nueva)"
+          fi
           git checkout -- .
           git pull --rebase origin main
           git push
