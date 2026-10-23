@@ -6,7 +6,6 @@ import {
   INSTRUCCION_ESCENA,
   ESCENA_POR_CATEGORIA,
   crearImagenParaNoticia,
-  repararPendientes,
 } from "./imagenes.mjs";
 
 // La rotación: en este orden, dando la vuelta al llegar al final.
@@ -21,6 +20,19 @@ const FUENTES = [
 
 const ESTADO_PATH = "scripts/estado.json";
 
+// Cada línea del registro lleva los segundos transcurridos, para ver qué paso tarda.
+const t0 = Date.now();
+const seg = () => `[${Math.round((Date.now() - t0) / 1000)}s]`;
+const log = (mensaje) => console.log(`${seg()} ${mensaje}`);
+
+// Deja el resultado de la corrida bien visible: en el registro y en la página "Summary" de GitHub.
+function resultado(emoji, texto, esAdvertencia = false) {
+  console.log(`${seg()} ${emoji} ${texto}`);
+  if (esAdvertencia) console.log(`::warning title=Noticia automática::${texto.replace(/\r?\n/g, " ")}`);
+  const archivoResumen = process.env.GITHUB_STEP_SUMMARY;
+  if (archivoResumen) fs.appendFileSync(archivoResumen, `${emoji} ${texto}\n\n`);
+}
+
 function leerEstado() {
   if (!fs.existsSync(ESTADO_PATH)) return { ultimoIndice: -1, publicados: [] };
   try {
@@ -28,7 +40,7 @@ function leerEstado() {
     if (!contenido) return { ultimoIndice: -1, publicados: [] };
     return JSON.parse(contenido);
   } catch (err) {
-    console.log("No se pudo leer scripts/estado.json, empiezo de cero:", err.message);
+    log(`No se pudo leer scripts/estado.json, empiezo de cero: ${err.message}`);
     return { ultimoIndice: -1, publicados: [] };
   }
 }
@@ -43,16 +55,17 @@ async function main() {
   const indice = (estado.ultimoIndice + 1) % FUENTES.length;
   const fuente = FUENTES[indice];
 
-  console.log("Fuente elegida:", fuente.id);
+  log(`Fuente elegida: ${fuente.id}`);
 
-  const parser = new Parser();
-  const feed = await parser.parseURL(fuente.url);
+  try {
+    const parser = new Parser();
+    const feed = await parser.parseURL(fuente.url);
+    log(`Feed leído (${feed.items.length} noticias).`);
 
-  const item = feed.items.find((it) => !estado.publicados.includes(it.link));
-  if (!item) {
-    console.log("No hay noticias nuevas todavía en esta fuente.");
-  } else {
-    try {
+    const item = feed.items.find((it) => !estado.publicados.includes(it.link));
+    if (!item) {
+      resultado("ℹ️", `Sin novedades en ${fuente.id}: no hay noticias nuevas en ese feed. Se prueba otra fuente en la próxima corrida.`);
+    } else {
       const tituloOriginal = item.title || "";
       const textoOriginal = (item.contentSnippet || item.content || "").slice(0, 4000);
 
@@ -69,7 +82,9 @@ Noticia original:
 Título: ${tituloOriginal}
 Texto: ${textoOriginal}`;
 
+      log("Pidiéndole a Gemini que reescriba la noticia...");
       const respuesta = await llamarGemini(prompt);
+      log("Texto listo.");
 
       const tituloMatch = respuesta.match(/TITULO:\s*(.+)/);
       const resumenMatch = respuesta.match(/RESUMEN:\s*(.+)/);
@@ -84,45 +99,40 @@ Texto: ${textoOriginal}`;
       const fecha = new Date().toISOString();
       const slug = `${slugify(titulo)}-${Date.now().toString().slice(-5)}`;
 
-      console.log("Escena para la imagen:", escena);
+      log(`Escena para la imagen: ${escena}`);
       const imagen = await crearImagenParaNoticia(escena, slug);
       if (!imagen) {
-        console.log("OJO: esta noticia se publica SIN imagen propia (se mostrará la imagen de marca) y se repara en una corrida futura.");
+        throw new Error("la IA no pudo generar la imagen, y esta noticia solo se publica con imagen creada con IA");
       }
+      log("Imagen lista.");
 
       const lineasFrontmatter = [
         "---",
         `title: "${titulo.replace(/"/g, '\\"')}"`,
         `date: "${fecha}"`,
         `categoria: ${fuente.categoria}`,
-        `imagen: "${imagen ? imagen.ruta : ""}"`,
+        `imagen: "${imagen.ruta}"`,
+        `imagenCredito: "${imagen.credito}"`,
+        `resumen: "${resumen.replace(/"/g, '\\"')}"`,
+        "---",
+        "",
       ];
-      if (imagen) lineasFrontmatter.push(`imagenCredito: "${imagen.credito}"`);
-      lineasFrontmatter.push(`resumen: "${resumen.replace(/"/g, '\\"')}"`, "---", "");
-
       const cuerpoFinal = `${cuerpo}\n\n---\n\n*Fuente: [${fuente.nombre}](${item.link})*`;
 
       fs.mkdirSync("noticias", { recursive: true });
       fs.writeFileSync(`noticias/${slug}.md`, lineasFrontmatter.join("\n") + cuerpoFinal + "\n");
 
       estado.publicados.push(item.link);
-      console.log("Noticia creada:", slug);
-    } catch (err) {
-      console.log("No se pudo generar la noticia esta vez (se prueba con otra fuente en la próxima corrida):", err.message);
+      resultado("✅", `Noticia publicada: "${titulo}" (${fuente.categoria}, fuente ${fuente.nombre}). Archivo: noticias/${slug}.md`);
     }
+  } catch (err) {
+    resultado("⚠️", `NO se publicó nada en esta corrida (${fuente.id}): ${err.message}`, true);
   }
 
   // Esto se guarda siempre, haya salido bien o mal, para que la próxima corrida
   // avance a la fuente siguiente en vez de quedarse trabada repitiendo la misma.
   estado.ultimoIndice = indice;
   guardarEstado(estado);
-
-  // De paso, arregla de a poco las noticias viejas que quedaron sin imagen.
-  try {
-    await repararPendientes(2);
-  } catch (err) {
-    console.log("No se pudieron reparar imágenes pendientes:", err.message);
-  }
 }
 
 main().catch((err) => {
