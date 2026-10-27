@@ -9,149 +9,171 @@
 
 <link rel="icon" href="/img/rtvlog.png">
 
+<!-- Fuente del menú nuevo (Inter) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Captcha real: Cloudflare Turnstile -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
 <style>
 
 /* =======================
-   MENU (MISMO QUE EN VIVO)
+   MENU NUEVO (REEMPLAZO)
 ======================= */
-.logo{
-    position:absolute;
-    top:25px;
-    left:40px;
-    color:white;
-    font-size:42px;
-    font-weight:bold;
-    letter-spacing:2px;
-    z-index:1000;
-    text-decoration:none;
+.site-header{
+  --ink: #14181C;
+  --wire-blue: #1F4FD8;
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  background: var(--ink);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  line-height: 1.5;
 }
 
-nav{
-    position:absolute;
-    top:35px;
-    right:60px;
-    display:flex;
-    gap:45px;
-    z-index:1000;
+.site-header *{ box-sizing: border-box; }
+
+.site-header a{ text-decoration: none; }
+
+.site-header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
 }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    font-size:18px;
-    font-weight:bold;
-    transition:0.3s;
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: 2px;
+  color: #fff;
 }
 
-nav a:hover{
-    color:#ff2d2d;
+nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
 }
 
-.dropdown{
-    position:relative;
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: 0.3s;
 }
 
-.dropdown-content{
-    display:none;
-    position:absolute;
-    top:100%;
-    left:0;
-    min-width:200px;
-    background:#111;
-    border-radius:8px;
-    overflow:hidden;
-    z-index:9999;
+nav a:hover { color: #ff2d2d; }
+
+.dropdown { position: relative; }
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  background: #111;
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 40;
+  padding: 4px 0;
+  text-align: left;
 }
 
-.dropdown-content a{
-    display:block;
-    padding:12px 18px;
-    color:white;
-    text-decoration:none;
+.dropdown-content a {
+  display: block;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: normal;
 }
 
-.dropdown-content a:hover{
-    background:#222;
+.dropdown-content a:hover { background: #222; color: #fff; }
+
+.dropdown:hover .dropdown-content { display: block; }
+
+.menu-btn {
+  display: none;
+  font-size: 30px;
+  color: #fff;
+  cursor: pointer;
 }
 
-.dropdown:hover .dropdown-content{
-    display:block;
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 260px;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.97);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 90px;
+  transition: 0.4s;
+  z-index: 50;
+  text-align: left;
 }
 
-.menu-btn{
-    display:none;
-    position:absolute;
-    top:25px;
-    right:25px;
-    font-size:35px;
-    color:white;
-    cursor:pointer;
-    z-index:2000;
+.mobile-menu a {
+  width: 100%;
+  box-sizing: border-box;
+  color: #fff;
+  text-decoration: none;
+  padding: 18px 26px;
+  font-size: 18px;
+  line-height: 1.3;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.mobile-menu{
-    position:fixed;
-    top:0;
-    right:-100%;
-    width:260px;
-    height:100vh;
-    background:rgba(0,0,0,0.95);
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    padding-top:100px;
-    transition:0.4s;
-    z-index:1500;
+.mobile-menu__cerrar {
+  align-self: flex-end;
+  margin: -60px 20px 20px 0;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
 }
 
-.mobile-menu a{
-    width:100%;
-    text-align:left !important;
-    color:white;
-    text-decoration:none;
-    padding:20px 30px;
-    font-size:22px;
-    border-bottom:1px solid rgba(255,255,255,0.1);
+.mobile-submenu {
+  display: none;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
 }
 
-.mobile-submenu{
-    display:none;
-    width:100%;
-    background:rgba(255,255,255,0.05);
+.mobile-submenu.active { display: block; }
+
+.mobile-submenu a {
+  display: block;
+  padding: 18px 20px 18px 46px !important;
+  font-size: 15px !important;
+  line-height: 1.3 !important;
 }
 
-.mobile-submenu.active{
-    display:block;
+.mobile-menu.active { right: 0; }
+
+@media (max-width: 900px) {
+  nav { display: none; }
+  .menu-btn { display: block; }
 }
 
-.mobile-submenu a{
-    display:block;
-    width:100%;
-    padding:18px 20px 18px 60px !important;
-    font-size:20px !important;
-    line-height:1.5;
-    border-bottom:1px solid rgba(255,255,255,0.08);
-}
-
-.mobile-menu.active{
-    right:0;
-}
-
-@media(max-width:900px){
-
-    nav{
-        display:none;
-    }
-
-    .menu-btn{
-        display:block;
-    }
-
-    .logo{
-        font-size:34px;
-        left:25px;
-        top:20px;
-    }
+/* Foco visible para accesibilidad */
+.site-header a:focus-visible {
+  outline: 3px solid var(--wire-blue);
+  outline-offset: 2px;
 }
 
 /* =======================
@@ -159,7 +181,7 @@ nav a:hover{
 ======================= */
 body {
   margin: 0;
-  padding-top: 100px;
+  padding-top: 0;
   background: #131313;
   color: white;
   font-family: Arial;
@@ -169,6 +191,7 @@ body {
 .container {
   max-width: 600px;
   margin: auto;
+  padding: 0 20px;
 }
 
 input, textarea {
@@ -177,6 +200,7 @@ input, textarea {
   margin: 10px 0;
   border-radius: 8px;
   border: none;
+  box-sizing: border-box;
 }
 
 button {
@@ -189,10 +213,50 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 #estado{
     color:#4CAF50;
     font-weight:bold;
     margin-top:20px;
+}
+
+/* CAPTCHA (Turnstile) */
+.captcha-box{
+    display:flex;
+    justify-content:center;
+    margin:14px 0;
+    min-height:65px;
+}
+
+.campo-oculto{
+    position:absolute;
+    left:-9999px;
+    width:1px;
+    height:1px;
+    opacity:0;
+    overflow:hidden;
+}
+
+/* MENSAJE DE ÉXITO */
+.exito{
+    background:rgba(76,175,80,0.12);
+    border:1px solid #4CAF50;
+    border-radius:12px;
+    padding:30px 20px;
+    margin-top:30px;
+}
+
+.exito h2{
+    margin:0 0 10px;
+    color:#4CAF50;
+}
+
+.exito p{
+    margin:0;
 }
 
 </style>
@@ -200,44 +264,25 @@ button {
 
 <body>
 
-<!-- MENU -->
-<a href="https://www.canalrtv.com/" class="logo">RTV</a>
+<!-- ============ MENÚ NUEVO ============ -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="https://www.canalrtv.com/" class="logo">RTV</a>
 
-<nav>
-        <a href="https://www.canalrtv.com/">Inicio</a>
-        <a href="/noticias/">Noticias</a>
-        <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
-
-        <div class="dropdown">
-          <a href="/categorias/">Categorías ▾</a>
-          <div class="dropdown-content">
-            {% for cat in collections.categoriasLista %}
-              <a href="/categorias/{{ cat.nombre }}/">{{ cat.nombre }}</a>
-            {% endfor %}
-          </div>
-        </div>
-
-        <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
-        <a href="https://www.canalrtv.com/contacto/">Contacto</a>
-        <a href="https://www.canalrtv.com/programacion">Programación</a>
-        <a href="https://www.canalrtv.com/rtvplay">Rtvplay</a>
-        <a href="https://www.canalrtv.com/política-dmca">DMCA</a>
-      </nav>
-
-      <div class="menu-btn" onclick="toggleMenu()">☰</div>
-    </div>
-
-    <div class="mobile-menu" id="mobileMenu">
-      <div class="mobile-menu__cerrar" onclick="toggleMenu()">✕</div>
+    <nav>
       <a href="https://www.canalrtv.com/">Inicio</a>
       <a href="/noticias/">Noticias</a>
       <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
 
-      <a href="#" onclick="toggleSubmenu(event, 'mobileSubmenuCategorias')">Categorías ▾</a>
-      <div class="mobile-submenu" id="mobileSubmenuCategorias">
-        {% for cat in collections.categoriasLista %}
-          <a href="/categorias/{{ cat.nombre }}/">{{ cat.nombre }}</a>
-        {% endfor %}
+      <div class="dropdown">
+        <a href="/categorias/">Categorías ▾</a>
+        <div class="dropdown-content">
+          <a href="/categorias/deportes/">deportes</a>
+          <a href="/categorias/internacional/">internacional</a>
+          <a href="/categorias/politica/">politica</a>
+          <a href="/categorias/policiales/">policiales</a>
+          <a href="/categorias/entretenimiento/">entretenimiento</a>
+        </div>
       </div>
 
       <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
@@ -245,18 +290,48 @@ button {
       <a href="https://www.canalrtv.com/programacion">Programación</a>
       <a href="https://www.canalrtv.com/rtvplay">Rtvplay</a>
       <a href="https://www.canalrtv.com/política-dmca">DMCA</a>
+    </nav>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__cerrar" onclick="toggleMenu()">✕</div>
+    <a href="https://www.canalrtv.com/">Inicio</a>
+    <a href="/noticias/">Noticias</a>
+    <a href="https://www.canalrtv.com/en-vivo">En Vivo</a>
+
+    <a href="#" onclick="toggleSubmenu(event, 'mobileSubmenuCategorias')">Categorías ▾</a>
+    <div class="mobile-submenu" id="mobileSubmenuCategorias">
+      <a href="/categorias/deportes/">deportes</a>
+      <a href="/categorias/internacional/">internacional</a>
+      <a href="/categorias/politica/">politica</a>
+      <a href="/categorias/policiales/">policiales</a>
+      <a href="/categorias/entretenimiento/">entretenimiento</a>
     </div>
+
+    <a href="https://www.canalrtv.com/sobre-nosotros/">Sobre Nosotros</a>
+    <a href="https://www.canalrtv.com/contacto/">Contacto</a>
+    <a href="https://www.canalrtv.com/programacion">Programación</a>
+    <a href="https://www.canalrtv.com/rtvplay">Rtvplay</a>
+    <a href="https://www.canalrtv.com/política-dmca">DMCA</a>
+  </div>
+</header>
+<!-- ============ FIN MENÚ ============ -->
 
 <!-- CONTENIDO -->
 <div class="container">
   <h1>Contacto</h1>
 
-  <form id="contactForm">
+  <form id="contactForm" novalidate>
 
     <input
       type="text"
+      id="nombre"
       name="nombre"
       placeholder="Tu nombre"
+      autocomplete="name"
+      maxlength="60"
       required
     >
 
@@ -271,16 +346,34 @@ button {
       name="mensaje"
       rows="5"
       placeholder="Tu mensaje"
+      maxlength="3000"
       required
     ></textarea>
 
-    <button type="submit">
+    <!-- Honeypot anti-bots (los humanos no lo ven) -->
+    <div class="campo-oculto" aria-hidden="true">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off">
+    </div>
+
+    <!-- CAPTCHA REAL: Cloudflare Turnstile -->
+    <!-- Reemplaza TU_SITE_KEY por la "Site Key" de tu widget de Turnstile -->
+    <div class="captcha-box">
+      <div class="cf-turnstile" data-sitekey="TU_SITE_KEY" data-theme="dark" data-language="es"></div>
+    </div>
+
+    <button type="submit" id="btnEnviar">
       Enviar
     </button>
 
   </form>
 
   <p id="estado" style="margin-top:20px;"></p>
+
+  <!-- Mensaje al enviar correctamente -->
+  <div id="exito" class="exito" style="display:none;">
+    <h2>✅ ¡Listo!</h2>
+    <p>Tu mensaje de contacto se envió correctamente. Te responderemos lo antes posible.</p>
+  </div>
 
 </div>
 
@@ -290,53 +383,112 @@ function toggleMenu(){
   document.getElementById("mobileMenu").classList.toggle("active");
 }
 
-function toggleSubmenu(event){
+function toggleSubmenu(event, id){
   event.preventDefault();
-  document.getElementById("mobileSubmenu").classList.toggle("active");
+  document.getElementById(id).classList.toggle("active");
 }
 </script>
 <script>
 const form = document.getElementById("contactForm");
 const estado = document.getElementById("estado");
+const exito = document.getElementById("exito");
+const btnEnviar = document.getElementById("btnEnviar");
+const inputNombre = document.getElementById("nombre");
 
+// ---------- NOMBRE: sin números ni símbolos ----------
+inputNombre.addEventListener("input", function(){
+    inputNombre.value = inputNombre.value.replace(/[^\p{L}\s'.-]/gu, "");
+});
+
+function mostrarError(texto){
+    estado.style.color = "#ff5252";
+    estado.innerHTML = texto;
+}
+
+function reiniciarCaptcha(){
+    if (window.turnstile) turnstile.reset();
+}
+
+// ---------- ENVÍO ----------
 form.addEventListener("submit", async function(e){
 
     e.preventDefault();
 
+    estado.innerHTML = "";
+
+    // Honeypot: si un bot lo llenó, no se envía
+    if (form.elements["_honey"].value !== "") return;
+
+    // Validar campos
+    const nombre = inputNombre.value.trim();
+
+    if (nombre === "" || !/^[\p{L}\s'.-]+$/u.test(nombre)) {
+        mostrarError("❌ El nombre no puede contener números");
+        return;
+    }
+
+    if (!form.elements["email"].checkValidity()) {
+        mostrarError("❌ Ingresa un email válido");
+        return;
+    }
+
+    if (form.elements["mensaje"].value.trim() === "") {
+        mostrarError("❌ Escribe tu mensaje");
+        return;
+    }
+
+    // Validar que completó el captcha
+    const token = form.elements["cf-turnstile-response"];
+    if (!token || token.value === "") {
+        mostrarError("❌ Completa la verificación de seguridad");
+        return;
+    }
+
     const data = new FormData(form);
+
+    btnEnviar.disabled = true;
+    btnEnviar.textContent = "Enviando...";
 
     try{
 
-        const response = await fetch(
-            "https://formsubmit.co/ajax/contacto@canalrtv.com",
-            {
-                method: "POST",
-                body: data
-            }
-        );
+        // El envío lo hace tu propio servidor (Cloudflare Pages Function),
+        // que verifica el captcha antes de mandar el correo
+        const response = await fetch("/api/contacto", {
+            method: "POST",
+            body: data
+        });
 
         const result = await response.json();
 
         if(result.success){
 
-            estado.innerHTML =
-                "✅ Mensaje enviado correctamente";
-
+            // Se borra el formulario y aparece el mensaje de éxito
             form.reset();
+            form.style.display = "none";
+            estado.innerHTML = "";
+            exito.style.display = "block";
+
+        }else if(result.error === "captcha"){
+
+            mostrarError("❌ La verificación falló, inténtalo de nuevo");
+            reiniciarCaptcha();
 
         }else{
 
-            estado.innerHTML =
-                "❌ Error al enviar el mensaje";
+            mostrarError("❌ Error al enviar el mensaje");
+            reiniciarCaptcha();
 
         }
 
     }catch(error){
 
-        estado.innerHTML =
-            "❌ Error de conexión";
+        mostrarError("❌ Error de conexión");
+        reiniciarCaptcha();
 
     }
+
+    btnEnviar.disabled = false;
+    btnEnviar.textContent = "Enviar";
 
 });
 </script>
