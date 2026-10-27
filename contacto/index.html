@@ -402,7 +402,7 @@ inputNombre.addEventListener("input", function(){
 
 function mostrarError(texto){
     estado.style.color = "#ff5252";
-    estado.innerHTML = texto;
+    estado.textContent = texto;
 }
 
 function reiniciarCaptcha(){
@@ -458,7 +458,19 @@ form.addEventListener("submit", async function(e){
             body: data
         });
 
-        const result = await response.json();
+        const texto = await response.text();
+        let result;
+        try {
+            result = JSON.parse(texto);
+        } catch (err) {
+            // El servidor no devolvió JSON: se muestra el código y el inicio de lo que respondió
+            const resumen = texto.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+            mostrarError("❌ [v3] Respuesta inesperada del servidor (código " + response.status + "): " + resumen);
+            reiniciarCaptcha();
+            btnEnviar.disabled = false;
+            btnEnviar.textContent = "Enviar";
+            return;
+        }
 
         if(result.success){
 
@@ -467,6 +479,11 @@ form.addEventListener("submit", async function(e){
             form.style.display = "none";
             estado.innerHTML = "";
             exito.style.display = "block";
+
+        }else if(result.error === "config"){
+
+            mostrarError("❌ Falta configurar las claves en Cloudflare (TURNSTILE_SECRET / FORMSUBMIT_ENDPOINT)");
+            reiniciarCaptcha();
 
         }else if(result.error === "captcha"){
 
@@ -482,7 +499,7 @@ form.addEventListener("submit", async function(e){
 
     }catch(error){
 
-        mostrarError("❌ Error de conexión");
+        mostrarError("❌ [v3] Error de conexión: " + error.name + " - " + error.message);
         reiniciarCaptcha();
 
     }
