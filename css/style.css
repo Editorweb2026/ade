@@ -694,3 +694,5 @@ a:focus-visible {
   font-weight: 600;
   color: var(--wire-blue);
 }
+
+@media (min-width: 700px) { .carousel__slide { aspect-ratio: 21 / 4; } }
