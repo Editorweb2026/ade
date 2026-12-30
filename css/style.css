@@ -260,6 +260,9 @@ nav a:hover { color: #ff2d2d; }
 }
 
 .carousel__slide {
+  @media (min-width: 700px) {
+  .carousel__slide { aspect-ratio: 21 / 5; }
+}
   min-width: 100%;
   aspect-ratio: 21 / 8;
   background-size: cover;
