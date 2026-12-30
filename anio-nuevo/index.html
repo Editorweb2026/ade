@@ -1,0 +1,72 @@
+---
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Feliz Año Nuevo 2027 · CANAL RTV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { min-height: 100vh; overflow: hidden; display: grid; place-items: center; text-align: center;
+         background: radial-gradient(circle at 50% 110%, #1d2f7a, #060a1f 70%); color: #fff;
+         font-family: Inter, sans-serif; transition: opacity .8s; }
+  body.sale { opacity: 0; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  main { position: relative; padding: 24px; animation: entra 1.6s ease-out both; }
+  p { font-size: clamp(18px, 3vw, 24px); }
+  h1 { font-size: clamp(34px, 7vw, 68px); }
+  .anio { display: block; font-size: clamp(110px, 30vw, 300px); line-height: 1; font-weight: 800;
+          background: linear-gradient(#fff3bf, #f2b431); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  a { display: inline-block; margin-top: 32px; padding: 16px 32px; border-radius: 40px;
+      background: #f2b431; color: #060a1f; font-weight: 800; text-decoration: none; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @keyframes entra { from { opacity: 0; transform: scale(.7); } }
+  @media (prefers-reduced-motion: reduce) { canvas { display: none; } main { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+  <h1>¡Feliz Año Nuevo! <span class="anio">2027</span></h1>
+  <p>Canal RTV te desea un año lleno de salud, alegría y éxitos.</p>
+  <a href="/" id="seguir">Continuar a Canal RTV</a>
+</main>
+<script>
+  var c = document.getElementById("c"), x = c.getContext("2d"), chispas = [];
+  function medir() { c.width = innerWidth; c.height = innerHeight; }
+  medir(); addEventListener("resize", medir);
+
+  function explotar() {
+    var px = Math.random() * c.width, py = Math.random() * c.height * 0.6;
+    var color = "hsl(" + Math.random() * 360 + ",100%,65%)";
+    for (var i = 0; i < 60; i++) {
+      var a = i / 60 * Math.PI * 2, v = 1 + Math.random() * 4;
+      chispas.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, color: color });
+    }
+  }
+  function dibujar() {
+    x.clearRect(0, 0, c.width, c.height);
+    chispas = chispas.filter(function (p) { return p.vida > 0; });
+    chispas.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.vida -= 0.012;
+      x.globalAlpha = Math.max(p.vida, 0); x.fillStyle = p.color;
+      x.fillRect(p.x, p.y, 3, 3);
+    });
+    requestAnimationFrame(dibujar);
+  }
+  explotar(); setInterval(function () { if (!document.hidden) explotar(); }, 700); dibujar();
+
+  document.getElementById("seguir").addEventListener("click", function (e) {
+    e.preventDefault();
+    try { sessionStorage.setItem("an2027", "1"); } catch (err) {}
+    document.body.classList.add("sale");
+    setTimeout(function () { location.href = "/"; }, 800);
+  });
+  addEventListener("pageshow", function () { document.body.classList.remove("sale"); });
+</script>
+</body>
+</html>
